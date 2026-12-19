@@ -1,41 +1,761 @@
-<!DOCTYPE html>
-<html lang="lv">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AHEAD Studio</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHEAD Studio — Service Design</title>
+<meta name="description" content="AHEAD Studio is a service design agency in Riga. Service design, product innovation, workshops and prototyping.">
+<meta name="theme-color" content="#f6f1e9">
+<link rel="canonical" href="https://aheadstudio.lv/">
+<link rel="alternate" hreflang="en" href="https://aheadstudio.lv/?lang=en">
+<link rel="alternate" hreflang="lv" href="https://aheadstudio.lv/?lang=lv">
+<link rel="alternate" hreflang="x-default" href="https://aheadstudio.lv/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23201d19'/%3E%3C/svg%3E">
+<!-- SHARE PREVIEW IMAGE: add a 1200x630 px image as images/og.jpg (shown when the link is shared on LinkedIn / Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AHEAD Studio">
+<meta property="og:title" content="AHEAD Studio — Service Design">
+<meta property="og:description" content="AHEAD Studio is a service design agency in Riga. Service design, product innovation, workshops and prototyping.">
+<meta property="og:url" content="https://aheadstudio.lv/">
+<meta property="og:image" content="https://aheadstudio.lv/images/og.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="lv_LV">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Fonts: Inter Tight (SIL Open Font License), files are in the fonts/ folder */
+  @font-face { font-family:"Inter Tight"; font-style:normal; font-weight:100 900; font-display:swap; src:url(fonts/inter-tight-latin-ext.woff2) format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family:"Inter Tight"; font-style:normal; font-weight:100 900; font-display:swap; src:url(fonts/inter-tight-latin.woff2) format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  :root { --bg:#f6f1e9; --ink:#1c1915; --muted:#70685d; --line:#e2dacd; --pad:clamp(20px,5vw,72px); }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:400 17px/1.55 "Inter Tight",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-underline-offset:4px; text-decoration-thickness:1px; }
+  header, section, footer { padding-inline:var(--pad); }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-block:24px; }
+  .logo { font-weight:500; letter-spacing:.14em; font-size:14px; text-decoration:none; }
+  nav { display:flex; gap:20px; font-size:15px; }
+  nav a { text-decoration:none; } nav a:hover { text-decoration:underline; }
+  .hero { padding-block:clamp(112px,22vh,240px) 72px; }
+  h1 { font:600 clamp(32px,6.2vw,116px)/1.02 "Inter Tight",system-ui,sans-serif; letter-spacing:-.005em; }
+  h1 span { display:block; }
+  h1 span:first-child { color:var(--muted); }
+  .hero p { margin-top:32px; max-width:46ch; color:var(--muted); font-size:19px; }
+  .row { display:grid; grid-template-columns:1fr 2fr; gap:24px; padding-block:56px 72px; border-top:1px solid var(--line); scroll-margin-top:8px; }
+  h2 { font-size:13px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding-top:8px; }
+  .big { font:400 clamp(23px,2.4vw,32px)/1.3 "Inter Tight",system-ui,sans-serif; max-width:30ch; }
+  h3 { font:400 23px/1.3 "Inter Tight",system-ui,sans-serif; margin-bottom:6px; }
+  .mail { font:400 clamp(26px,4vw,52px)/1.15 "Inter Tight",system-ui,sans-serif; overflow-wrap:anywhere; }
+  @media (max-width:720px) { .row { grid-template-columns:1fr; padding-block:40px 52px; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  .photo { position:relative; margin-top:56px; border-radius:20px; overflow:hidden; background:#000; }
+  .photo img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:55% 30%; }
+  .photo a { position:absolute; right:20px; bottom:20px; display:flex; align-items:center; gap:14px; padding:5px 26px 5px 5px; background:#f6f1e9; border-radius:14px; font-size:16px; font-weight:500; text-decoration:none; }
+  .photo a i { display:grid; place-items:center; width:42px; height:42px; background:#4a63c8; color:#fff; border-radius:10px; font-style:normal; transition:transform .2s; }
+  .photo a:hover i { transform:translateX(3px); }
+  @media (max-width:720px) { .photo { margin-top:40px; border-radius:14px; } .photo img { aspect-ratio:4/3; object-position:60% 30%; } .photo a { right:12px; bottom:12px; font-size:14px; gap:10px; padding-right:16px; } .photo a i { width:34px; height:34px; } }
+  .logo img { display:block; height:28px; width:auto; }
+  .partners { border-top:1px solid var(--line); padding-block:56px 72px; }
+  .partners h2 { padding:0 0 28px; }
+  .marquee { margin-inline:calc(var(--pad) * -1); overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+  .track { display:flex; gap:16px; width:max-content; padding:0; list-style:none; animation:scroll 40s linear infinite; }
+  .marquee:hover .track { animation-play-state:paused; }
+  .card { flex:none; width:240px; aspect-ratio:1;  display:grid; place-items:center; padding:32px; background:#fff; border:1px solid var(--line); border-radius:16px; color:var(--muted); font-size:14px; }
+  .card img { display:block; max-width:100%; max-height:100%; object-fit:contain; margin:auto; }
+  @keyframes scroll { to { transform:translateX(calc(-50% - 8px)); } }
+  @media (max-width:720px) { .partners { padding-block:40px 52px; } .card { width:180px; padding:22px; } }
+  @media (prefers-reduced-motion:reduce) { .track { animation:none; } .marquee { overflow-x:auto; } }
+  .gallery { border-top:1px solid var(--line); padding-block:56px 72px; }
+  .gallery h2 { padding:0 0 28px; }
+  .grid { list-style:none; padding:0; display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:clamp(260px,38vw,560px) clamp(220px,30vw,460px) clamp(260px,36vw,540px) clamp(220px,30vw,460px) clamp(260px,38vw,560px); gap:14px; }
+  .tile { position:relative; overflow:hidden; border-radius:16px; background:#e9e1d3; display:grid; place-items:center; color:var(--muted); font-size:14px; text-align:center; }
+  .tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .col-4 { grid-column:span 4; } .col-5 { grid-column:span 5; } .col-6 { grid-column:span 6; } .col-7 { grid-column:span 7; } .col-8 { grid-column:span 8; }
+  @media (max-width:720px) { .gallery { padding-block:40px 52px; } .grid { grid-template-columns:1fr; grid-template-rows:none; grid-auto-rows:clamp(220px,62vw,320px); gap:10px; } .tile[class*="col-"] { grid-column:auto; } }
+  .site-footer { background:#201d19; color:#efe9de; padding:72px var(--pad) 28px; margin-top:24px; }
+  .site-footer a { text-decoration:none; }
+  .f-top { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:40px; padding-bottom:64px; }
+  .f-logo { display:inline-block; font-weight:500; letter-spacing:.14em; font-size:14px; }
+  .f-logo img { display:block; height:32px; width:auto; filter:brightness(0) invert(1); }
+  .f-brand p { margin-top:18px; color:#a39b8d; font-size:15px; }
+  .site-footer h4 { font-size:13px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#a39b8d; margin:0 0 18px; }
+  .f-col ul { list-style:none; padding:0; display:grid; gap:10px; font-size:16px; }
+  .f-col a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .f-social { display:flex; gap:10px; }
+  .f-social a { display:grid; place-items:center; width:44px; height:44px; border:1px solid #3b362f; border-radius:12px; transition:background .2s,color .2s,border-color .2s; }
+  .f-social a:hover { background:#efe9de; color:#201d19; border-color:#efe9de; }
+  .f-bottom { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:24px; border-top:1px solid #38332c; color:#a39b8d; font-size:14px; }
+  .f-bottom a:hover { color:#efe9de; }
+  @media (max-width:900px) { .f-top { grid-template-columns:1fr 1fr; } .f-brand { grid-column:1/-1; } }
+  @media (max-width:520px) { .site-footer { padding-top:52px; } .f-top { grid-template-columns:1fr; gap:32px; padding-bottom:44px; } }
+  .contact { padding:24px var(--pad) 72px; scroll-margin-top:8px; }
+  .panel { position:relative; overflow:hidden; display:grid; min-height:clamp(360px,37vw,700px); grid-template-columns:1fr 1fr; gap:48px; padding:clamp(24px,3.4vw,48px); background:#eee7db; border-radius:clamp(22px,2.6vw,36px); }
+  .c-left, .c-right { position:relative; z-index:1; }
+  .c-left { display:flex; flex-direction:column; justify-content:flex-start; gap:clamp(20px,2.4vw,32px); }
+  .c-label { display:flex; align-items:center; gap:14px; font-size:19px; font-weight:500; }
+  .c-label i { width:12px; height:12px; border-radius:3px; background:#4a63c8; }
+  .c-text { max-width:34ch; color:var(--muted); font-size:clamp(18px,1.7vw,24px); line-height:1.3; font-weight:500; }
+  .c-right { display:flex; flex-direction:column; justify-content:flex-end; }
+  .people { list-style:none; padding:0; display:grid; gap:10px; }
+  .person { display:flex; align-items:center; gap:18px; padding:14px; background:#fff; border-radius:20px; }
+  .person img { flex:none; width:clamp(64px,7vw,80px); aspect-ratio:1; object-fit:cover; border-radius:12px; }
+  .person div { flex:1; display:grid; gap:0; }
+  .person strong { font-size:clamp(15px,1.3vw,17px); font-weight:500; line-height:1.25; }
+  .person span { color:var(--muted); font-size:clamp(13px,1.1vw,15px); line-height:1.25; }
+  .mailbtn:hover { background:#4a63c8; color:#fff; }
+  @media (max-width:820px) { .panel { display:flex; flex-direction:column; gap:28px; min-height:0; } .c-left, .c-right { display:contents; } .c-label { order:1; position:relative; z-index:1; } .people { order:3; position:relative; z-index:1; } .c-text { order:2; position:relative; z-index:1; margin:0; max-width:none; } .contact { padding-bottom:52px; } }
+  .approach { display:grid; grid-template-columns:1fr 2fr; gap:24px; border-top:1px solid var(--line); padding-block:56px 72px; }
+  .approach h2 { padding-top:8px; }
+  .a-title { font:600 clamp(24px,3.2vw,46px)/1.1 "Inter Tight",system-ui,sans-serif; letter-spacing:-.005em; max-width:24ch; }
+  @media (max-width:720px) { .approach { grid-template-columns:1fr; padding-block:40px 52px; } }
+  .svc { border-bottom:1px solid var(--line); }
+  .svc:last-child { border-bottom:0; }
+  .svc summary { display:grid; grid-template-columns:48px 1fr auto; align-items:start; gap:0; padding:22px 0; cursor:pointer; list-style:none; }
+  .svc:first-child summary { padding-top:0; }
+  .svc summary::-webkit-details-marker { display:none; }
+  .svc summary:focus-visible { outline:2px solid var(--ink); outline-offset:4px; border-radius:4px; }
+  .svc .n { color:var(--muted); font-size:14px; padding-top:8px; }
+  .svc .t { display:grid; gap:6px; }
+  .svc .name { font:400 23px/1.25 "Inter Tight",system-ui,sans-serif; }
+  .svc .short { color:var(--muted); max-width:56ch; }
+  .pm { position:relative; width:36px; height:36px; margin-top:2px; border:1px solid var(--line); border-radius:50%; transition:background .2s,border-color .2s; }
+  .pm::before { content:""; position:absolute; left:50%; top:50%; width:9px; height:9px; border-right:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink); transform:translate(-50%,-70%) rotate(45deg); transition:transform .25s,border-color .2s; }
+  .svc[open] .pm::before { transform:translate(-50%,-25%) rotate(-135deg); }
+  .svc summary:hover .pm { background:#201d19; border-color:#201d19; }
+  .svc summary:hover .pm::before { border-color:#fff; }
+  .svc-body { padding:4px 36px 30px 48px; max-width:calc(62ch + 84px); animation:svcin .3s ease; }
+  .svc-body h4 { font:600 20px/1.25 "Inter Tight",system-ui,sans-serif; letter-spacing:-.01em; margin-bottom:10px; }
+  .svc-lead { color:var(--muted); }
+  .svc-price { display:inline-block; margin-top:16px; padding:6px 14px; border:1px solid var(--ink); border-radius:999px; font-weight:500; font-size:15px; }
+  .svc-body h5 { margin:24px 0 10px; font-size:13px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .svc-body ul { list-style:none; padding:0; display:grid; gap:12px; }
+  .svc-body li { position:relative; padding-left:20px; font-size:16px; }
+  .svc-body li::before { content:""; position:absolute; left:0; top:.6em; width:6px; height:6px; border-radius:2px; background:#4a63c8; }
+  .svc-body li strong { font-weight:500; }
+  .svc-price { display:inline-flex; align-items:baseline; gap:8px; margin-top:0 !important; }
+  .svc-price small { color:var(--muted); font-size:13px; font-weight:400; }
+  .price-row { position:relative; display:flex; align-items:center; gap:10px; }
+  .info { display:grid; place-items:center; width:26px; height:26px; color:var(--muted); border-radius:50%; cursor:help; }
+  .info:hover, .info:focus-visible { color:var(--ink); outline:none; }
+  .tip { position:absolute; left:0; top:calc(100% + 10px); z-index:5; width:min(320px,100%); padding:12px 14px; background:#201d19; color:#f6f1e9; border-radius:12px; font-size:14px; line-height:1.45; opacity:0; transform:translateY(-4px); pointer-events:none; transition:opacity .2s,transform .2s; }
+  .info:hover ~ .tip, .info:focus ~ .tip { opacity:1; transform:none; }
+  .svc-cta { display:inline-flex; align-items:center; justify-content:center; min-width:200px; height:52px; margin-top:28px; padding:0 32px; background:#201d19; color:#fff; border-radius:14px; font-weight:500; font-size:16px; text-align:center; text-decoration:none; transition:background .2s; }
+  .svc-cta:hover { background:#3b362f; }
+  .svc-outcome { margin-top:20px; font-size:16px; }
+  .svc-outcome b { font-weight:600; }
+  .svc-tags { list-style:none; padding:0; display:flex !important; flex-wrap:wrap; gap:8px !important; margin-top:16px; }
+  .svc-body .svc-tags li { padding:4px 12px; border:1px solid var(--line); border-radius:999px; font-size:13px; color:var(--muted); }
+  .svc-body .svc-tags li::before { display:none; }
+  .svc-body .svc-tags li { padding-left:12px; }
+  @keyframes svcin { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+  @media (max-width:720px) { .svc .name { font-size:21px; } .svc-body { padding:2px 0 26px 48px; } .pm { width:32px; height:32px; } }
+  @media (prefers-reduced-motion:reduce) { .svc-body { animation:none; } }
+  .mailbtn { flex:none; display:inline-flex; align-items:center; gap:10px; height:52px; padding:0 20px; background:#f6f1e9; border:0; border-radius:14px; font:500 15px "Inter Tight",system-ui,sans-serif; color:var(--ink); cursor:pointer; transition:background .2s,color .2s; }
+  .mailbtn svg { width:20px; height:20px; }
+  .person .mailbtn span { color:inherit; font-size:15px; }
+  .mailbtn:hover svg, .mailbtn:hover span { color:#fff; }
+  @media (max-width:520px) { .person { flex-wrap:wrap; } .person div { flex-basis:calc(100% - 100px); } .mailbtn { width:100%; justify-content:center; } }
+  .totop { position:fixed; right:clamp(16px,2.4vw,32px); bottom:clamp(16px,2.4vw,32px); z-index:50; display:grid; place-items:center; width:52px; height:52px; background:#201d19; color:#fff; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,.16); text-decoration:none; opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .25s,transform .25s,background .2s; }
+  .totop.show { opacity:1; transform:none; pointer-events:auto; }
+  .totop:hover { background:#3b362f; }
+  .totop.on-dark { background:#f6f1e9; color:#201d19; box-shadow:none; }
+  .totop.on-dark:hover { background:#fff; }
+  .totop:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+  @media (max-width:720px) { .totop { width:46px; height:46px; } }
+  :root { --hl:#f2d98c; }
+  mark { background:linear-gradient(transparent 60%, var(--hl) 60%); color:inherit; padding:0 .08em; margin:0 -.08em; }
+  .steps { grid-column:1/-1; list-style:none; padding:0; margin-top:clamp(40px,6vw,88px); display:grid; grid-template-columns:repeat(5,1fr); }
+  .steps li { position:relative; padding-top:22px; border-top:1px solid var(--line); font:500 clamp(17px,1.6vw,22px)/1.2 "Inter Tight",system-ui,sans-serif; letter-spacing:-.01em; }
+  .steps li::before { content:""; position:absolute; left:0; top:-5px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:1.5px solid #4a63c8; }
+  .steps li span { display:block; margin-bottom:10px; color:var(--muted); font-size:13px; font-weight:400; letter-spacing:0; }
+  .tile img { transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+  .tile:hover img { transform:scale(1.04); }
+  .card { transition:none; }
+  @media (max-width:720px) { .steps { grid-template-columns:repeat(2,1fr); row-gap:28px; } }
+  .tile .cap { position:absolute; left:0; right:0; bottom:0; margin:0; padding:56px clamp(16px,2vw,28px) clamp(16px,1.8vw,24px); background:linear-gradient(to top, rgba(32,29,25,.88), rgba(32,29,25,.55) 60%, transparent); color:#fff; font-size:clamp(14px,1.2vw,16px); line-height:1.4; text-align:left; opacity:0; transform:translateY(8px); transition:opacity .3s, transform .3s; pointer-events:none; }
+  .tile .cap span { display:block; }
+  .tile .cap .meta { margin-bottom:4px; }
+  .tile .cap .meta b { font-weight:600; opacity:.7; margin-right:4px; }
+  .tile .cap .desc { margin-top:10px; opacity:.92; }
+  .tile:hover .cap, .tile:focus .cap, .tile:focus-within .cap { opacity:1; transform:none; }
+  .tile:focus-visible { outline:2px solid #4a63c8; outline-offset:3px; }
+  .hdr-right { display:flex; align-items:center; gap:clamp(18px,2.4vw,32px); }
+  .lang { display:flex; align-items:center; gap:6px; font-size:14px; color:var(--muted); }
+  .lang button { font:inherit; color:inherit; background:none; border:0; padding:4px 2px; cursor:pointer; letter-spacing:.04em; }
+  .lang button:hover { color:var(--ink); }
+  .lang button[aria-pressed="true"] { color:var(--ink); font-weight:500; text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px; }
+  .lang button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; border-radius:4px; }
+  [hidden] { display:none !important; }
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  /* ISSP-inspired accents: section colours, soft shapes, dotted dividers */
+  :root { --pink:#c8408e; --violet:#6d5bd0; --olive:#646d1a; --blue:#2f6aa8; --lav:#b5aae6; }
+  ::selection { background:var(--hl); }
+  .hero, .row, .approach { position:relative; }
+  .deco { position:absolute; pointer-events:none; z-index:0; height:auto; }
+  .deco-hero { right:var(--pad); top:clamp(28px,5vh,64px); width:clamp(120px,21vw,310px); }
+  .deco-about { right:var(--pad); top:44px; width:clamp(96px,11vw,170px); }
+  .deco-appr { right:var(--pad); top:40px; width:clamp(96px,11vw,170px); }
+  .deco-contact { right:clamp(20px,3.4vw,48px); top:clamp(20px,3vw,40px); width:clamp(90px,10vw,150px); z-index:0; }
+  .hero > *:not(.deco) { position:relative; }
+  h1 span:last-child { color:#8f80d6; }
+  .row, .partners, .gallery, .approach { border-top:2px dotted #cdbfa9; }
+  h2 { display:flex; align-items:center; align-self:start; gap:10px; color:var(--c, var(--muted)); }
+  h2::before { content:""; flex:none; width:15px; height:9px; border-radius:100% 0; background:var(--c, var(--muted)); }
+  #about h2, .approach h2 { --c:var(--pink); }
+  #services h2 { --c:var(--violet); }
+  .partners h2 { --c:var(--olive); }
+  .gallery h2 { --c:var(--blue); }
+  mark:nth-of-type(2) { --hl:#cbe9c2; }
+  .steps li:nth-child(1)::before { background:#e48fc4; } .steps li:nth-child(2)::before { background:#f2d98c; } .steps li:nth-child(3)::before { background:#b9e0b1; } .steps li:nth-child(4)::before { background:#a99de6; } .steps li:nth-child(5)::before { background:#8fb8f0; }
+  .steps li::before { width:11px; height:11px; top:-6px; border:0; }
+  .svc:nth-child(1) { --c:var(--pink); } .svc:nth-child(2) { --c:var(--violet); } .svc:nth-child(3) { --c:var(--olive); } .svc:nth-child(4) { --c:var(--blue); }
+  .svc .n { color:var(--c); font-weight:500; }
+  .svc-body li::before { background:var(--c); border-radius:100% 0; width:8px; height:6px; top:.7em; }
+  .panel { background:var(--lav); }
+  .c-text { color:#2a2438; }
+  .c-label i { width:16px; height:10px; border-radius:100% 0; background:#201d19; }
+  .f-top > :nth-child(2) h4 { color:#e8a3cf; } .f-top > :nth-child(3) h4 { color:#b9aef0; } .f-top > :nth-child(4) h4 { color:#b9e0b1; }
+  @media (max-width:820px) { .deco-contact { width:58px; top:20px; } }
+  @media (max-width:720px) { .deco-about, .deco-appr { display:none; } .deco-hero { top:28px; width:112px; } }
+  .card img { transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  .card:hover img { transform:scale(1.08); }
+  mark { background:none; padding:0; margin:0; }
+  h1 span:first-child { color:#4f4940; }
+  .deco-contact { width:clamp(130px,22vw,330px); right:clamp(20px,3.4vw,48px); top:clamp(20px,3vw,40px); }
+  @media (max-width:820px) { .deco-contact { width:104px; top:8px; } }
+  .big { font-weight:600; font-size:clamp(24px,3.2vw,46px); line-height:1.1; letter-spacing:-.005em; max-width:24ch; }
 
-    body {
-      background-color: #ffffff;
-      font-family: 'Poppins', sans-serif;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-font-smoothing: antialiased;
-    }
+  /* partners: frameless, smaller logos */
+  .track { gap:56px; align-items:center; }
+  @keyframes scroll { to { transform:translateX(calc(-50% - 28px)); } }
+  .card, .card:hover { width:auto; aspect-ratio:auto; height:44px; padding:0; background:none; border:0; border-radius:0; display:flex; align-items:center; }
+  .card img { height:34px; width:auto; max-width:none; max-height:none; margin:0; }
+  .card:hover img { transform:none; }
+  @media (max-width:720px) { .track { gap:40px; } @keyframes scroll { to { transform:translateX(calc(-50% - 20px)); } } .card { width:auto; padding:0; height:36px; } .card img { height:26px; } }
 
-    .site-url {
-      color: #000000;
-      font-size: 14px;
-      font-weight: 400;
-    }
-  </style>
+  /* partners: static, centred row */
+  .marquee { margin-inline:0; overflow:visible; -webkit-mask-image:none; mask-image:none; }
+  .track { animation:none; width:100%; justify-content:center; flex-wrap:wrap; gap:28px 56px; }
+  @media (max-width:720px) { .track { gap:22px 36px; } }
+  .p-intro { max-width:62ch; margin:-4px 0 40px; color:var(--muted); font-size:clamp(16px,1.4vw,19px); line-height:1.45; }
+  .p-intro p { margin:0; }
+
+  /* partners v2: breathing room */
+  .partners { display:grid; grid-template-columns:1fr 2fr; gap:24px; padding-block:56px clamp(72px,9vw,120px); }
+  .partners h2 { padding:8px 0 0; }
+  .p-intro { margin:0; max-width:46ch; color:var(--ink); font-size:clamp(18px,1.6vw,23px); line-height:1.3; }
+  .marquee { grid-column:1/-1; margin-top:clamp(48px,7vw,96px); }
+  .track { display:grid; grid-template-columns:repeat(6,1fr); gap:32px 24px; justify-items:center; align-items:center; width:100%; }
+  @media (max-width:900px) { .track { grid-template-columns:repeat(3,1fr); gap:36px 16px; } }
+  @media (max-width:720px) { .partners { grid-template-columns:1fr; padding-block:40px 72px; } .marquee { margin-top:40px; } }
+
+  /* cookie banner + footer legal links */
+  .f-legal { display:flex; gap:18px; align-items:center; }
+  .linkbtn { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+  .linkbtn:hover { color:#efe9de; }
+  .consent { position:fixed; left:clamp(16px,2.4vw,32px); bottom:clamp(16px,2.4vw,32px); z-index:70; max-width:440px; padding:18px 20px; background:#201d19; color:#efe9de; border-radius:16px; box-shadow:0 12px 32px rgba(0,0,0,.28); font-size:15px; line-height:1.45; }
+  .consent p { margin:0 0 14px; }
+  .consent a { color:#efe9de; text-underline-offset:3px; }
+  .consent-btns { display:flex; gap:10px; }
+  .consent button { font:500 15px "Inter Tight",system-ui,sans-serif; height:42px; padding:0 20px; border-radius:12px; cursor:pointer; border:1px solid #efe9de; }
+  .c-accept { background:#efe9de; color:#201d19; }
+  .c-decline { background:transparent; color:#efe9de; }
+  .consent button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  body.consent-open .totop { display:none; }
+  @media (max-width:520px) { .consent { right:16px; max-width:none; } }
+</style>
 </head>
-<body>
+<body id="top">
 
-  <p class="site-url">Coming soon...</p>
+<header>
+  <a class="logo" href="#">
+    <!-- LOGO (header): replace the src value with your logo link (e.g. images/logo.svg). Until it loads, the text wordmark shows. -->
+    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 190 40%22%3E%3Cg fill=%22%231d1d1b%22%3E%3Crect x=%220%22 y=%228%22 width=%2224%22 height=%2224%22 rx=%225%22/%3E%3Ctext x=%2236%22 y=%2226%22 font-size=%2215%22 font-weight=%22600%22 letter-spacing=%222.4%22 font-family=%22Helvetica,Arial,sans-serif%22%3EAHEAD STUDIO%3C/text%3E%3C/g%3E%3C/svg%3E" alt="AHEAD Studio" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+    <span>AHEAD STUDIO</span>
+  </a>
+  <div class="hdr-right">
+    <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="lv">LV</button><span aria-hidden="true">/</span><button type="button" data-lang="en">ENG</button>
+    </div>
+  </div>
+</header>
 
+<main>
+  <section class="hero">
+    <svg class="deco deco-hero" viewBox="0 26 250 98" aria-hidden="true" focusable="false"><g fill="#e48fc4"><g transform="translate(10 72) rotate(-22)"><path d="M0 5L5 0H14L9 5Z"/><path d="M11 5L16 0H25L20 5Z"/><path d="M22 5L27 0H36L31 5Z"/><path d="M33 5L38 0H47L42 5Z"/><path d="M44 5L49 0H58L53 5Z"/><path d="M55 5L60 0H69L64 5Z"/></g><g transform="translate(112 62) rotate(-22)"><path d="M0 5L5 0H14L9 5Z"/><path d="M11 5L16 0H25L20 5Z"/><path d="M22 5L27 0H36L31 5Z"/><path d="M33 5L38 0H47L42 5Z"/></g><g transform="translate(80 104) rotate(-22)"><path d="M0 5L5 0H14L9 5Z"/><path d="M11 5L16 0H25L20 5Z"/><path d="M22 5L27 0H36L31 5Z"/></g><g transform="translate(160 94) rotate(-22)"><path d="M0 5L5 0H14L9 5Z"/><path d="M11 5L16 0H25L20 5Z"/><path d="M22 5L27 0H36L31 5Z"/><path d="M33 5L38 0H47L42 5Z"/></g></g></svg>
+    <h1><span>Service Design.</span><span>Product Innovation.</span></h1>
+    <p>AHEAD Studio is a service design agency. We help organisations understand their customers, untangle complexity and shape what comes next.</p>
+    <div class="photo">
+      <!-- HERO IMAGE: replace the src value with your image link (e.g. images/hero.jpg or a full https:// URL). Currently a placeholder from picsum.photos -->
+      <img src="https://picsum.photos/seed/ahead-hero/1800/1000" alt="Speaker on stage giving a talk about design" onerror="this.hidden=true">
+      <a href="#services"><i aria-hidden="true">&rarr;</i>See our services</a>
+    </div>
+  </section>
+
+  <section class="row" id="about">
+    <h2>About</h2>
+    <p class="big">We listen first. Then we make <mark>the problem visible</mark>, test ideas with <mark>real people</mark> and keep only what works.</p>
+  </section>
+
+  <section class="row" id="services">
+    <h2>Services</h2>
+<div class="acc">
+      <details class="svc" name="services">
+        <summary>
+          <span class="n">01</span>
+          <span class="t"><span class="name">Strategic Facilitation &amp; Sprints</span><span class="short">Fast-paced, interactive workshops designed to align leadership, eliminate internal friction, and define clear product or service requirements in days instead of months.</span></span>
+          <i class="pm" aria-hidden="true"></i>
+        </summary>
+        <div class="svc-body">
+          <div class="price-row">
+            <p class="svc-price"><small>Starting from</small> €1,200+VAT</p>
+            <span class="info" tabindex="0" role="button" aria-label="About this price" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></span>
+            <span class="tip" role="tooltip">Starting prices reflect typical industry rates for this kind of work. The final amount can go up or down depending on project scope, topic, client, social impact and other factors.</span>
+          </div>
+          <h5>What is included?</h5>
+          <ul>
+            <li><strong>Pre-Workshop Discovery:</strong> Brief stakeholder interviews and goal setting (1–2 days prep).</li>
+            <li><strong>Interactive Workshop:</strong> Full-day or split 2-session facilitated sprint using digital tools (FigJam/Miro).</li>
+            <li><strong>Structured Synthesis Report:</strong> Clear, prioritized action plan, user journey overview, and validated concept summary delivered within 5 days.</li>
+          </ul>
+          <p class="svc-outcome"><b>Outcome:</b> One shared direction and a prioritised plan your team can start on.</p>
+          <ul class="svc-tags"><li>Service design</li><li>Facilitation</li><li>Product innovation</li><li>AI-assisted workshops</li></ul>
+          <a class="svc-cta" href="#footer"><span>Contact us</span></a>
+        </div>
+      </details>
+      <details class="svc" name="services">
+        <summary>
+          <span class="n">02</span>
+          <span class="t"><span class="name">UX &amp; Service Ecosystem Audit</span><span class="short">A targeted evaluation of your existing customer touchpoints and back-stage processes to identify friction, drop-offs, and operational bottlenecks.</span></span>
+          <i class="pm" aria-hidden="true"></i>
+        </summary>
+        <div class="svc-body">
+          <div class="price-row">
+            <p class="svc-price"><small>Starting from</small> €1,500+VAT</p>
+            <span class="info" tabindex="0" role="button" aria-label="About this price" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></span>
+            <span class="tip" role="tooltip">Starting prices reflect typical industry rates for this kind of work. The final amount can go up or down depending on project scope, topic, client, social impact and other factors.</span>
+          </div>
+          <h5>What is included?</h5>
+          <ul>
+            <li><strong>Heuristic UX &amp; Journey Review:</strong> In-depth analysis of key user flows and digital touchpoints (e.g., onboarding, checkout, service requests).</li>
+            <li><strong>Service Friction Mapping:</strong> Identifying broken touchpoints, messaging gaps, and operational disconnects across systems.</li>
+            <li><strong>Prioritized Action Roadmap:</strong> Executive report with clear recommendations categorized by quick fixes, strategic redesign, and operational changes.</li>
+          </ul>
+          <p class="svc-outcome"><b>Outcome:</b> A clear map of where your service loses people, and what to fix first.</p>
+          <ul class="svc-tags"><li>UX research</li><li>Service design</li><li>Journey mapping</li><li>AI-assisted research</li></ul>
+          <a class="svc-cta" href="#footer"><span>Contact us</span></a>
+        </div>
+      </details>
+      <details class="svc" name="services">
+        <summary>
+          <span class="n">03</span>
+          <span class="t"><span class="name">Rapid Prototyping &amp; Validation</span><span class="short">Translating complex service concepts into interactive, high-fidelity UI prototypes and testing them with real users to de-risk development before writing code.</span></span>
+          <i class="pm" aria-hidden="true"></i>
+        </summary>
+        <div class="svc-body">
+          <div class="price-row">
+            <p class="svc-price"><small>Starting from</small> €1,800+VAT</p>
+            <span class="info" tabindex="0" role="button" aria-label="About this price" ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></span>
+            <span class="tip" role="tooltip">Starting prices reflect typical industry rates for this kind of work. The final amount can go up or down depending on project scope, topic, client, social impact and other factors.</span>
+          </div>
+          <h5>What is included?</h5>
+          <ul>
+            <li><strong>Interactive UI/UX Prototype:</strong> Clickable, high-fidelity prototype simulating core user journeys and key product features.</li>
+            <li><strong>Usability Testing &amp; Feedback:</strong> Structured testing sessions with target users to validate concept feasibility and interaction flows.</li>
+            <li><strong>Developer Hand-Off Package:</strong> Complete, production-ready prototype documentation and UI specifications ready for engineering teams.</li>
+          </ul>
+          <p class="svc-outcome"><b>Outcome:</b> A tested prototype and real user evidence before development begins.</p>
+          <ul class="svc-tags"><li>UX design</li><li>Prototyping</li><li>Usability testing</li><li>AI prototyping</li></ul>
+          <a class="svc-cta" href="#footer"><span>Contact us</span></a>
+        </div>
+      </details>
+      <details class="svc" name="services">
+        <summary>
+          <span class="n">04</span>
+          <span class="t"><span class="name">Design &amp; Innovation Sprint Training</span><span class="short">Hands-on training that teaches your team to plan and lead design and innovation sprints on real challenges.</span></span>
+          <i class="pm" aria-hidden="true"></i>
+        </summary>
+        <div class="svc-body">
+          <!-- PRICE: replace "Price on request" with e.g. "Starting from" + amount if you want a fixed price (copy the price-row block from another service for the info tooltip) -->
+          <div class="price-row"><p class="svc-price">Price on request</p></div>
+          <h5>What is included?</h5>
+          <ul>
+            <li><strong>Sprint Foundations:</strong> Core methods for research, ideation and prototyping, practised hands-on with your team.</li>
+            <li><strong>Facilitation Practice:</strong> Guided practice leading your own sprint, with direct feedback.</li>
+            <li><strong>Toolkit &amp; Templates:</strong> Ready-to-use agendas and canvases (FigJam/Miro) for your next sprint.</li>
+          </ul>
+          <p class="svc-outcome"><b>Outcome:</b> A team that can run user-centred sprints on its own.</p>
+          <ul class="svc-tags"><li>Design thinking</li><li>Innovation sprints</li><li>Team training</li><li>AI tools for teams</li></ul>
+          <a class="svc-cta" href="#footer"><span>Contact us</span></a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="gallery" id="workshops">
+    <h2>Projects</h2>
+    <!-- WORKSHOP GALLERY: each photo also has a hover caption (<p class="cap">, two short sentences). The captions are PLACEHOLDER text: replace "Add client name" and the description with the real project details.
+          replace each src value with a photo link (e.g. images/workshop-1.jpg or a full https:// URL). Placeholders come from picsum.photos (Unsplash photos).
+         Two photos per row. The class on each <li> sets its width out of 12: col-4, col-5, col-6, col-7, col-8. The two photos in a row must add up to 12 (e.g. 7 + 5, 6 + 6, 8 + 4).
+         Row heights are set in .grid (grid-template-rows). Copy or delete a pair of <li> to add or remove a row (and add a height there). -->
+    <ul class="grid">
+      <li tabindex="0" class="tile col-7"><img src="https://picsum.photos/seed/ahead-workshop-1/900/700" alt="Workshop photo 1" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 1</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Service blueprint sprint for a public-sector team. We mapped front-stage and back-stage processes in a single day.</span></p></li>
+      <li tabindex="0" class="tile col-5"><img src="https://picsum.photos/seed/ahead-workshop-2/900/700" alt="Workshop photo 2" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 2</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Customer journey workshop for a retail brand. Teams found and ranked the biggest friction points together.</span></p></li>
+      <li tabindex="0" class="tile col-5"><img src="https://picsum.photos/seed/ahead-workshop-3/900/700" alt="Workshop photo 3" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 3</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Co-creation session with end users and staff. Rough ideas became testable concepts by the end of the afternoon.</span></p></li>
+      <li tabindex="0" class="tile col-7"><img src="https://picsum.photos/seed/ahead-workshop-4/900/700" alt="Workshop photo 4" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 4</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Leadership alignment workshop for a growing startup. We turned scattered priorities into one shared roadmap.</span></p></li>
+      <li tabindex="0" class="tile col-6"><img src="https://picsum.photos/seed/ahead-workshop-5/900/700" alt="Workshop photo 5" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 5</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Rapid prototyping day for a digital service. Paper sketches grew into a clickable flow ready for user testing.</span></p></li>
+      <li tabindex="0" class="tile col-6"><img src="https://picsum.photos/seed/ahead-workshop-6/900/700" alt="Workshop photo 6" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 6</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Stakeholder mapping workshop for a non-profit project. Everyone saw who is affected and where to start.</span></p></li>
+      <li tabindex="0" class="tile col-8"><img src="https://picsum.photos/seed/ahead-workshop-7/900/700" alt="Workshop photo 7" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 7</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Ideation sprint for a new product offering. Forty ideas were clustered and narrowed to three promising directions.</span></p></li>
+      <li tabindex="0" class="tile col-4"><img src="https://picsum.photos/seed/ahead-workshop-8/900/700" alt="Workshop photo 8" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 8</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Service ecosystem audit workshop. We traced touchpoints across channels and marked where customers drop off.</span></p></li>
+      <li tabindex="0" class="tile col-4"><img src="https://picsum.photos/seed/ahead-workshop-9/900/700" alt="Workshop photo 9" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 9</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Usability review session with a mixed team. Real user feedback was turned into a prioritised action list.</span></p></li>
+      <li tabindex="0" class="tile col-8"><img src="https://picsum.photos/seed/ahead-workshop-10/900/700" alt="Workshop photo 10" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Workshop photo 10</span><p class="cap"><span class="meta"><b>Client:</b> Add client name</span><span class="desc">Closing review with all project partners. We validated the concept and agreed the next steps together.</span></p></li>
+    </ul>
+  </section>
+
+  <section class="approach" id="approach">
+    <h2>Our approach</h2>
+    <p class="a-title">We combine clarity, creativity, and cross-team collaboration to align every project directly with your strategic business goals.</p>
+  </section>
+
+  <section class="partners" id="partners">
+    <h2>Partners</h2>
+    <div class="p-intro"><p>We work with public institutions, startups and established companies on services, products and community projects. Together we run workshops, research and prototyping, from a single sprint to long-term collaboration.</p></div>
+    <div class="marquee">
+      <!-- PARTNER LOGOS: replace each src value with a logo link (e.g. images/partner-1.svg or a full https:// URL). Placeholders are built-in black SVG logos.
+           To add or remove a partner, copy or delete a whole <li class="card">…</li> line. The loop duplicates itself automatically. -->
+      <ul class="track">
+        <li class="card"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%224 22 130.7 36%22 width=%22130.7%22 height=%2236%22%3E%3Cg fill=%22%23111%22%3E%3Ccircle cx=%2222%22 cy=%2240%22 r=%2218%22/%3E%3Ctext x=%2252%22 y=%2249%22 font-size=%2226%22 font-weight=%22700%22 letter-spacing=%22-.5%22 font-family=%22Helvetica,Arial,sans-serif%22%3ELumen%3C/text%3E%3C/g%3E%3C/svg%3E" alt="Partner 1" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Partner 1</span></li>
+        <li class="card"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%224 22 107.8 36%22 width=%22107.8%22 height=%2236%22%3E%3Cg fill=%22%23111%22%3E%3Crect x=%224%22 y=%2222%22 width=%2236%22 height=%2236%22 rx=%226%22/%3E%3Ctext x=%2252%22 y=%2249%22 font-size=%2226%22 font-weight=%22700%22 letter-spacing=%22-.5%22 font-family=%22Helvetica,Arial,sans-serif%22%3EOrbit%3C/text%3E%3C/g%3E%3C/svg%3E" alt="Partner 2" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Partner 2</span></li>
+        <li class="card"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%224 22 95.1 36%22 width=%2295.1%22 height=%2236%22%3E%3Cg fill=%22%23111%22%3E%3Cpolygon points=%2222,22 40,58 4,58%22/%3E%3Ctext x=%2252%22 y=%2249%22 font-size=%2226%22 font-weight=%22700%22 letter-spacing=%22-.5%22 font-family=%22Helvetica,Arial,sans-serif%22%3EKiln%3C/text%3E%3C/g%3E%3C/svg%3E" alt="Partner 3" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Partner 3</span></li>
+        <li class="card"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%223 21 143.2 38%22 width=%22143.2%22 height=%2238%22%3E%3Cg fill=%22%23111%22%3E%3Ccircle cx=%2222%22 cy=%2240%22 r=%2215%22 fill=%22none%22 stroke=%22%23111%22 stroke-width=%227%22/%3E%3Ctext x=%2252%22 y=%2249%22 font-size=%2226%22 font-weight=%22700%22 letter-spacing=%22-.5%22 font-family=%22Helvetica,Arial,sans-serif%22%3EPaloma%3C/text%3E%3C/g%3E%3C/svg%3E" alt="Partner 4" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Partner 4</span></li>
+        <li class="card"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%222 20 125.5 40%22 width=%22125.5%22 height=%2240%22%3E%3Cg fill=%22%23111%22%3E%3Cpolygon points=%2222,20 42,40 22,60 2,40%22/%3E%3Ctext x=%2252%22 y=%2249%22 font-size=%2226%22 font-weight=%22700%22 letter-spacing=%22-.5%22 font-family=%22Helvetica,Arial,sans-serif%22%3EVertex%3C/text%3E%3C/g%3E%3C/svg%3E" alt="Partner 5" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Partner 5</span></li>
+        <li class="card"><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%224 22 127.3 36%22 width=%22127.3%22 height=%2236%22%3E%3Cg fill=%22%23111%22%3E%3Crect x=%224%22 y=%2222%22 width=%2212%22 height=%2236%22/%3E%3Crect x=%2226%22 y=%2222%22 width=%2212%22 height=%2236%22 opacity=%22.55%22/%3E%3Ctext x=%2252%22 y=%2249%22 font-size=%2226%22 font-weight=%22700%22 letter-spacing=%22-.5%22 font-family=%22Helvetica,Arial,sans-serif%22%3ENordic%3C/text%3E%3C/g%3E%3C/svg%3E" alt="Partner 6" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true"><span>Partner 6</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="panel">
+      <svg class="deco deco-contact" viewBox="0 26 250 98" aria-hidden="true" focusable="false"><g fill="#fff" transform="translate(10 72) rotate(-22)"><path d="M0 5L5 0H14L9 5Z"/><path d="M11 5L16 0H25L20 5Z"/><path d="M22 5L27 0H36L31 5Z"/><path d="M33 5L38 0H47L42 5Z"/><path d="M44 5L49 0H58L53 5Z"/><path d="M55 5L60 0H69L64 5Z"/></g><g fill="#f2d98c" transform="translate(112 62) rotate(-22)"><path d="M0 5L5 0H14L9 5Z"/><path d="M11 5L16 0H25L20 5Z"/><path d="M22 5L27 0H36L31 5Z"/><path d="M33 5L38 0H47L42 5Z"/></g><g fill="#c9ecc0" transform="translate(80 104) rotate(-22)"><path d="M0 5L5 0H14L9 5Z"/><path d="M11 5L16 0H25L20 5Z"/><path d="M22 5L27 0H36L31 5Z"/></g><g fill="#fff" transform="translate(160 94) rotate(-22)"><path d="M0 5L5 0H14L9 5Z"/><path d="M11 5L16 0H25L20 5Z"/><path d="M22 5L27 0H36L31 5Z"/><path d="M33 5L38 0H47L42 5Z"/></g></svg>
+      <div class="c-left">
+        <p class="c-label"><i></i>Contacts</p>
+        <p class="c-text">We’re passionate about helping organizations simplify complex systems and build meaningful service experiences. Meet the expertise behind AHEAD Studio and see how strategic design and facilitation drive real business results.</p>
+      </div>
+      <div class="c-right">
+        <ul class="people">
+          <li class="person">
+            <!-- PHOTO: replace the src value with the person's photo link (e.g. images/edgars.jpg or a full https:// URL) -->
+            <img src="https://i.pravatar.cc/320?img=12" alt="Edgars Žilde" onerror="this.hidden=true">
+            <div>
+              <strong>Edgars Žilde</strong>
+              <span>Head of Design &amp; Strategy</span>
+            </div>
+            <button class="mailbtn" type="button" data-copy="edgars.zilde@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 5.5L20 8"/></svg><span>Copy Email</span></button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="f-top">
+    <div class="f-brand">
+      <a class="f-logo" href="#">
+        <!-- LOGO (footer): replace the src value with your logo link (e.g. images/logo.svg). Any dark/colour logo is shown white here. -->
+        <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 190 40%22%3E%3Cg fill=%22%231d1d1b%22%3E%3Crect x=%220%22 y=%228%22 width=%2224%22 height=%2224%22 rx=%225%22/%3E%3Ctext x=%2236%22 y=%2226%22 font-size=%2215%22 font-weight=%22600%22 letter-spacing=%222.4%22 font-family=%22Helvetica,Arial,sans-serif%22%3EAHEAD STUDIO%3C/text%3E%3C/g%3E%3C/svg%3E" alt="AHEAD Studio" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+        <span>AHEAD STUDIO</span>
+      </a>
+      <p>Service Design. Product Innovation.</p>
+    </div>
+
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:edgars.zilde@gmail.com">edgars.zilde@gmail.com</a></li>
+        <li><a href="tel:+37128452975">+371 28452975</a></li>
+        <li>Riga, Latvia (EU)</li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#workshops">Projects</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Follow</h4>
+      <!-- SOCIAL LINKS: replace each href with your profile link -->
+      <div class="f-social">
+        <a href="https://www.linkedin.com/in/edgarszilde" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://medium.com/@edgars.zilde" aria-label="Medium" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="f-bottom">
+    <span>© <span id="y">2026</span> AHEAD Studio, SIA. All rights reserved.</span>
+    <span class="f-legal"><a href="/privacy.html">Privacy policy</a><button type="button" class="linkbtn" id="consent-open" hidden>Cookie settings</button></span>
+  </div>
+</footer>
+
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p>We use Google Analytics to understand how this site is used. It only runs if you accept. <a href="/privacy.html">Privacy policy</a></p>
+  <div class="consent-btns"><button type="button" class="c-accept" id="consent-yes">Accept</button><button type="button" class="c-decline" id="consent-no">Decline</button></div>
+</div>
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  /* ---------- LANGUAGE (EN / LV) ----------
+     English text is written directly in the HTML. Latvian versions live in the LV list below:
+     "English text exactly as in the page": "Latvian text".
+     If you change an English text, change the matching key here too, otherwise that text stays English in LV mode. */
+  var LV = {
+    "We use Google Analytics to understand how this site is used. It only runs if you accept.": "Mēs izmantojam Google Analytics, lai saprastu, kā tiek lietota šī lapa. Tas darbojas tikai tad, ja piekrīti.",
+    "Privacy policy": "Privātuma politika",
+    "Accept": "Piekrītu",
+    "Decline": "Noraidīt",
+    "Cookie settings": "Sīkdatņu iestatījumi",
+    "Cookies": "Sīkdatnes",
+    "AI-assisted workshops": "MI atbalstītas darbnīcas",
+    "AI-assisted research": "MI atbalstīta izpēte",
+    "AI prototyping": "MI prototipēšana",
+    "AI tools for teams": "MI rīki komandām",
+    "We work with public institutions, startups and established companies on services, products and community projects. Together we run workshops, research and prototyping, from a single sprint to long-term collaboration.": "Strādājam ar publiskajām iestādēm, jaunuzņēmumiem un pieredzējušiem uzņēmumiem pie pakalpojumiem, produktiem un kopienu projektiem. Kopā vadām darbnīcas, pētījumus un prototipēšanu, sākot no viena sprinta līdz ilgtermiņa sadarbībai.",
+    "About": "Par mums",
+    "Services": "Pakalpojumi",
+    "Contact": "Kontakti",
+    "Contacts": "Kontakti",
+    "Service Design.": "Pakalpojumu dizains.",
+    "Product Innovation.": "Produktu inovācijas.",
+    "AHEAD Studio is a service design agency. We help organisations understand their customers, untangle complexity and shape what comes next.": "AHEAD Studio ir pakalpojumu dizaina aģentūra. Mēs palīdzam organizācijām izprast savus klientus, atšķetināt sarežģītību un veidot to, kas notiks tālāk.",
+    "See our services": "Skatīt pakalpojumus",
+    "We listen first. Then we make": "Vispirms mēs klausāmies. Tad padarām",
+    "the problem visible": "problēmu redzamu",
+    ", test ideas with": ", testējam idejas ar",
+    "real people": "īstiem cilvēkiem",
+    "and keep only what works.": "un paturam tikai to, kas strādā.",
+    "Empathise": "Iejusties",
+    "Define": "Definēt",
+    "Ideate": "Radīt idejas",
+    "Prototype": "Prototipēt",
+    "Test": "Testēt",
+    "Strategic Facilitation & Sprints": "Stratēģiskā facilitācija un sprinti",
+    "Fast-paced, interactive workshops designed to align leadership, eliminate internal friction, and define clear product or service requirements in days instead of months.": "Ātras, interaktīvas darbnīcas, kas saskaņo vadību, novērš iekšējo berzi un dažās dienās, nevis mēnešos, nosaka skaidras produkta vai pakalpojuma prasības.",
+    "Starting from": "No",
+    "€1,200+VAT": "€1,200+PVN",
+    "€1,500+VAT": "€1,500+PVN",
+    "€1,800+VAT": "€1,800+PVN",
+    "Starting prices reflect typical industry rates for this kind of work. The final amount can go up or down depending on project scope, topic, client, social impact and other factors.": "Sākuma cenas atspoguļo nozarē ierastos tarifus šāda veida darbam. Gala summa var būt augstāka vai zemāka atkarībā no projekta apjoma, tēmas, klienta, sociālā ieguldījuma un citiem faktoriem.",
+    "What is included?": "Kas ir iekļauts?",
+    "Pre-Workshop Discovery:": "Sagatavošanās izpēte:",
+    "Brief stakeholder interviews and goal setting (1–2 days prep).": "Īsas intervijas ar iesaistītajām pusēm un mērķu izvirzīšana (1–2 dienu sagatavošanās).",
+    "Interactive Workshop:": "Interaktīva darbnīca:",
+    "Full-day or split 2-session facilitated sprint using digital tools (FigJam/Miro).": "Vesela diena vai divās sesijās sadalīts facilitēts sprints, izmantojot digitālos rīkus (FigJam/Miro).",
+    "Structured Synthesis Report:": "Strukturēts kopsavilkuma ziņojums:",
+    "Clear, prioritized action plan, user journey overview, and validated concept summary delivered within 5 days.": "Skaidrs, prioritizēts rīcības plāns, lietotāja ceļa pārskats un apstiprināta koncepta kopsavilkums 5 dienu laikā.",
+    "Outcome:": "Rezultāts:",
+    "One shared direction and a prioritised plan your team can start on.": "Viens kopīgs virziens un prioritizēts plāns, ar ko jūsu komanda var sākt darbu uzreiz.",
+    "Service design": "Pakalpojumu dizains",
+    "Facilitation": "Facilitācija",
+    "Product innovation": "Produktu inovācijas",
+    "Contact us": "Sazināties",
+    "UX & Service Ecosystem Audit": "UX un pakalpojumu ekosistēmas audits",
+    "A targeted evaluation of your existing customer touchpoints and back-stage processes to identify friction, drop-offs, and operational bottlenecks.": "Mērķēts jūsu esošo klientu saskarsmes punktu un aizkulišu procesu novērtējums, lai atklātu berzi, atkrišanas vietas un operacionālos sašaurinājumus.",
+    "Heuristic UX & Journey Review:": "Heiristiskā UX un klienta ceļa izvērtēšana:",
+    "In-depth analysis of key user flows and digital touchpoints (e.g., onboarding, checkout, service requests).": "Padziļināta galveno lietotāja plūsmu un digitālo saskarsmes punktu analīze (piem., reģistrācija, norēķini, pakalpojuma pieprasījumi).",
+    "Service Friction Mapping:": "Pakalpojuma berzes kartēšana:",
+    "Identifying broken touchpoints, messaging gaps, and operational disconnects across systems.": "Bojāto saskarsmes punktu, komunikācijas trūkumu un operacionālo atslēgumu identificēšana starp sistēmām.",
+    "Prioritized Action Roadmap:": "Prioritizēts rīcības ceļvedis:",
+    "Executive report with clear recommendations categorized by quick fixes, strategic redesign, and operational changes.": "Vadības ziņojums ar skaidriem ieteikumiem, sadalītiem pēc ātrajiem uzlabojumiem, stratēģiskas pārveides un operacionālām izmaiņām.",
+    "A clear map of where your service loses people, and what to fix first.": "Skaidra karte, kur jūsu pakalpojums zaudē cilvēkus un ko labot vispirms.",
+    "UX research": "UX izpēte",
+    "Journey mapping": "Klientu ceļa kartēšana",
+    "Rapid Prototyping & Validation": "Ātra prototipēšana un validācija",
+    "Translating complex service concepts into interactive, high-fidelity UI prototypes and testing them with real users to de-risk development before writing code.": "Sarežģītu pakalpojumu konceptu pārvēršana interaktīvos, augstas detalizācijas UI prototipos un to testēšana ar reāliem lietotājiem, lai mazinātu izstrādes riskus pirms koda rakstīšanas.",
+    "Interactive UI/UX Prototype:": "Interaktīvs UI/UX prototips:",
+    "Clickable, high-fidelity prototype simulating core user journeys and key product features.": "Klikšķināms, augstas detalizācijas prototips, kas simulē galvenos lietotāja ceļus un svarīgākās produkta funkcijas.",
+    "Usability Testing & Feedback:": "Lietojamības testēšana un atsauksmes:",
+    "Structured testing sessions with target users to validate concept feasibility and interaction flows.": "Strukturētas testēšanas sesijas ar mērķauditoriju, lai apstiprinātu koncepta realizējamību un mijiedarbības plūsmas.",
+    "Developer Hand-Off Package:": "Pakete nodošanai izstrādātājiem:",
+    "Complete, production-ready prototype documentation and UI specifications ready for engineering teams.": "Pilnīga, izstrādei gatava prototipa dokumentācija un UI specifikācijas inženieru komandām.",
+    "A tested prototype and real user evidence before development begins.": "Notestēts prototips un reāli lietotāju pierādījumi, pirms sākas izstrāde.",
+    "UX design": "UX dizains",
+    "Prototyping": "Prototipēšana",
+    "Usability testing": "Lietojamības testēšana",
+    "Design & Innovation Sprint Training": "Dizaina un inovāciju sprintu apmācība",
+    "Hands-on training that teaches your team to plan and lead design and innovation sprints on real challenges.": "Praktiska apmācība, kas iemāca jūsu komandai plānot un vadīt dizaina un inovāciju sprintus uz reāliem izaicinājumiem.",
+    "Price on request": "Cena pēc pieprasījuma",
+    "Sprint Foundations:": "Sprinta pamati:",
+    "Core methods for research, ideation and prototyping, practised hands-on with your team.": "Galvenās izpētes, ideju ģenerēšanas un prototipēšanas metodes, ko praktizējam kopā ar jūsu komandu.",
+    "Facilitation Practice:": "Facilitācijas prakse:",
+    "Guided practice leading your own sprint, with direct feedback.": "Vadīta prakse sava sprinta vadīšanā ar tiešām atsauksmēm.",
+    "Toolkit & Templates:": "Rīku komplekts un sagataves:",
+    "Ready-to-use agendas and canvases (FigJam/Miro) for your next sprint.": "Gatavas dienaskārtības un audekli (FigJam/Miro) jūsu nākamajam sprintam.",
+    "A team that can run user-centred sprints on its own.": "Komanda, kas spēj patstāvīgi vadīt uz lietotāju orientētus sprintus.",
+    "Design thinking": "Dizaina domāšana",
+    "Innovation sprints": "Inovāciju sprinti",
+    "Team training": "Komandas apmācība",
+    "Partners": "Sadarbības partneri",
+    "Projects": "Projekti",
+    "Client:": "Klients:",
+    "Add client name": "Pievienojiet klienta nosaukumu",
+    "Service blueprint sprint for a public-sector team. We mapped front-stage and back-stage processes in a single day.": "Pakalpojuma blueprint sprints publiskā sektora komandai. Vienā dienā uzkartējām gan priekšplāna, gan aizkulišu procesus.",
+    "Customer journey workshop for a retail brand. Teams found and ranked the biggest friction points together.": "Klientu ceļa darbnīca mazumtirdzniecības zīmolam. Komandas kopīgi atrada un sakārtoja lielākos berzes punktus.",
+    "Co-creation session with end users and staff. Rough ideas became testable concepts by the end of the afternoon.": "Līdzradīšanas sesija ar galalietotājiem un darbiniekiem. Līdz pēcpusdienas beigām aptuvenas idejas kļuva par testējamiem konceptiem.",
+    "Leadership alignment workshop for a growing startup. We turned scattered priorities into one shared roadmap.": "Vadības saskaņošanas darbnīca augošam jaunuzņēmumam. Izkaisītās prioritātes pārvērtām vienā kopīgā ceļvedī.",
+    "Rapid prototyping day for a digital service. Paper sketches grew into a clickable flow ready for user testing.": "Ātrās prototipēšanas diena digitālam pakalpojumam. No skicēm uz papīra izauga klikšķināma plūsma, gatava lietotāju testēšanai.",
+    "Stakeholder mapping workshop for a non-profit project. Everyone saw who is affected and where to start.": "Iesaistīto pušu kartēšanas darbnīca nevalstiska projekta vajadzībām. Visi ieraudzīja, kuri tiek ietekmēti un ar ko sākt.",
+    "Ideation sprint for a new product offering. Forty ideas were clustered and narrowed to three promising directions.": "Ideju ģenerēšanas sprints jaunam produktu piedāvājumam. Četrdesmit idejas tika sagrupētas un sašaurinātas līdz trim perspektīviem virzieniem.",
+    "Service ecosystem audit workshop. We traced touchpoints across channels and marked where customers drop off.": "Pakalpojuma ekosistēmas audita darbnīca. Izsekojām saskarsmes punktus visos kanālos un atzīmējām, kur klienti atkrīt.",
+    "Usability review session with a mixed team. Real user feedback was turned into a prioritised action list.": "Lietojamības izvērtēšanas sesija jauktai komandai. Reālu lietotāju atsauksmes pārvērtām prioritizētā rīcības sarakstā.",
+    "Closing review with all project partners. We validated the concept and agreed the next steps together.": "Noslēguma pārskats ar visiem projekta partneriem. Apstiprinājām konceptu un kopīgi vienojāmies par nākamajiem soļiem.",
+    "Our approach": "Mūsu pieeja",
+    "We combine clarity, creativity, and cross-team collaboration to align every project directly with your strategic business goals.": "Mēs apvienojam skaidrību, radošumu un starpkomandu sadarbību, lai katrs projekts tieši atbalstītu jūsu stratēģiskos biznesa mērķus.",
+    "We’re passionate about helping organizations simplify complex systems and build meaningful service experiences. Meet the expertise behind AHEAD Studio and see how strategic design and facilitation drive real business results.": "Mēs ar aizrautību palīdzam organizācijām vienkāršot sarežģītas sistēmas un veidot jēgpilnu pakalpojuma pieredzi. Iepazīstiet AHEAD Studio komandu un uzziniet, kā stratēģisks dizains un facilitācija nodrošina reālus biznesa rezultātus.",
+    "Head of Design & Strategy": "Dizaina un stratēģijas vadītājs",
+    "Copy Email": "Kopēt e-pastu",
+    "Copied!": "Nokopēts!",
+    "Service Design. Product Innovation.": "Pakalpojumu dizains. Produktu inovācijas.",
+    "Riga, Latvia (EU)": "Rīga, Latvija (ES)",
+    "Explore": "Navigācija",
+    "Follow": "Sekot",
+    "AHEAD Studio, SIA. All rights reserved.": "AHEAD Studio, SIA. Visas tiesības aizsargātas.",
+    "Speaker on stage giving a talk about design": "Runātājs uz skatuves lasa lekciju par dizainu",
+    "Our design process": "Mūsu dizaina process",
+    "About this price": "Par šo cenu",
+    "Copy email address": "Kopēt e-pasta adresi",
+    "Back to top": "Uz augšu",
+    "Language": "Valoda",
+    "AHEAD Studio — Service Design": "AHEAD Studio — Pakalpojumu dizains",
+    "AHEAD Studio is a service design agency in Riga. Service design, product innovation, workshops and prototyping.": "AHEAD Studio ir pakalpojumu dizaina aģentūra Rīgā. Pakalpojumu dizains, produktu inovācijas, darbnīcas un prototipēšana.",
+    "Partner 1": "Partneris 1",
+    "Partner 2": "Partneris 2",
+    "Partner 3": "Partneris 3",
+    "Partner 4": "Partneris 4",
+    "Partner 5": "Partneris 5",
+    "Partner 6": "Partneris 6",
+    "Workshop photo 1": "Darbnīcas foto 1",
+    "Workshop photo 2": "Darbnīcas foto 2",
+    "Workshop photo 3": "Darbnīcas foto 3",
+    "Workshop photo 4": "Darbnīcas foto 4",
+    "Workshop photo 5": "Darbnīcas foto 5",
+    "Workshop photo 6": "Darbnīcas foto 6",
+    "Workshop photo 7": "Darbnīcas foto 7",
+    "Workshop photo 8": "Darbnīcas foto 8",
+    "Workshop photo 9": "Darbnīcas foto 9",
+    "Workshop photo 10": "Darbnīcas foto 10"
+  };
+  var lang = 'en';
+  function L(s) { return lang === 'lv' && LV[s] ? LV[s] : s; }
+
+  var up = document.querySelector('.totop');
+  var foot = document.getElementById('footer');
+  function toggleUp() {
+    up.classList.toggle('show', window.scrollY > 500);
+    up.classList.toggle('on-dark', foot.getBoundingClientRect().top < window.innerHeight - 40);
+  }
+  window.addEventListener('scroll', toggleUp, { passive: true }); toggleUp();
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var node = b.querySelector('span').firstChild;
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy');
+      var done = function () { node.nodeValue = L('Copied!'); setTimeout(function () { node.nodeValue = L('Copy Email'); }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+      function fallback() {
+        var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(t);
+      }
+    });
+  });
+
+
+  /* ---------- GOOGLE ANALYTICS (loads only after the visitor accepts) ----------
+     Replace G-XXXXXXXXXX with your GA4 Measurement ID (Google Analytics -> Admin -> Data streams -> Measurement ID).
+     While the placeholder is in place, no banner is shown and nothing is loaded. */
+  var GA_ID = 'G-XXXXXXXXXX';
+  (function () {
+    if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
+    var KEY = 'ahead-consent', box = document.getElementById('consent'), open = document.getElementById('consent-open'), loaded = false;
+    function load() {
+      if (loaded) return; loaded = true; window['ga-disable-' + GA_ID] = false;
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', GA_ID, { anonymize_ip: true });
+      var t = document.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(t);
+    }
+    function wipe() {
+      window['ga-disable-' + GA_ID] = true;
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (n.indexOf('_ga') === 0) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname;
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.' + location.hostname.replace(/^www\./, '');
+        }
+      });
+    }
+    function show() { box.hidden = false; document.body.classList.add('consent-open'); }
+    function hide() { box.hidden = true; document.body.classList.remove('consent-open'); }
+    function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+    open.hidden = false;
+    if (saved === 'yes') load(); else if (saved !== 'no') show();
+    document.getElementById('consent-yes').addEventListener('click', function () { save('yes'); hide(); load(); });
+    document.getElementById('consent-no').addEventListener('click', function () { save('no'); hide(); wipe(); });
+    open.addEventListener('click', show);
+  })();
+
+  /* ---------- apply language ---------- */
+  var origText = new WeakMap(), origAttr = new Map();
+  var ATTRS = ['alt', 'aria-label', 'title'];
+  var enTitle = document.title, metaDesc = document.querySelector('meta[name="description"]'), enDesc = metaDesc.content;
+  function setLang(next, save) {
+    lang = next;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var tag = n.parentElement && n.parentElement.tagName;
+      if (!tag || tag === 'SCRIPT' || tag === 'STYLE') continue;
+      if (!origText.has(n)) origText.set(n, n.nodeValue);
+      var o = origText.get(n), k = o.trim();
+      n.nodeValue = (lang === 'lv' && LV[k]) ? o.replace(k, LV[k]) : o;
+    }
+    document.querySelectorAll('[alt],[aria-label],[title]').forEach(function (el) {
+      ATTRS.forEach(function (a) {
+        if (!el.hasAttribute(a)) return;
+        var key = el.tagName + a, rec = origAttr.get(el) || {};
+        if (!(a in rec)) { rec[a] = el.getAttribute(a); origAttr.set(el, rec); }
+        el.setAttribute(a, (lang === 'lv' && LV[rec[a]]) ? LV[rec[a]] : rec[a]);
+      });
+    });
+    document.documentElement.lang = lang;
+    document.title = L(enTitle);
+    metaDesc.content = L(enDesc);
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'); });
+    if (save) { try { localStorage.setItem('ahead-lang', lang); } catch (e) {} }
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang, true); });
+  });
+  (function () {
+    var start = 'en', saved = null, q = /[?&]lang=(lv|en)/.exec(location.search);
+    try { saved = localStorage.getItem('ahead-lang'); } catch (e) {}
+    if (q) start = q[1];
+    else if (saved === 'lv' || saved === 'en') start = saved;
+    else if ((navigator.language || '').toLowerCase().indexOf('lv') === 0) start = 'lv';
+    setLang(start, false);
+  })();
+</script>
 </body>
 </html>
