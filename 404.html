@@ -9,7 +9,13 @@
 <link rel="stylesheet" href="css/legal.css">
 </head>
 <body>
-<header><a class="logo" href="/">AHEAD STUDIO</a></header>
+<header> 
+  <a class="logo" href="#">
+    <!-- LOGO (header): images/ahead-studio-logo.svg. Until it loads, the text wordmark shows. -->
+    <img src="images/ahead-studio-logo.svg" alt="AHEAD Studio" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+    <span>AHEAD STUDIO</span>
+  </a>
+</header>
 <main>
 <h1>Lapa nav atrasta.<br><span style="color:#8f80d6">Page not found.</span></h1>
 <p>Šī adrese nepastāv vai ir pārvietota.</p>
