@@ -1,0 +1,52 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Intro text left, six logos in a centred grid underneath
+.partners {
+  @include section-block(72px);
+  @include section-grid;
+  padding-bottom: clamp(72px, 9vw, 120px);
+  @include sm { padding-bottom: 72px; }
+}
+
+.p-intro {
+  max-width: 46ch;
+  color: var(--ink);
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.3;
+  p { margin: 0; }
+}
+
+.marquee {   // name kept from the old scrolling version; now just the logo wrapper
+  grid-column: 1 / -1;
+  margin-top: clamp(48px, 7vw, 96px);
+  @include sm { margin-top: 40px; }
+}
+
+.track {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 32px 24px;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  @include md { grid-template-columns: repeat(3, 1fr); gap: 36px 16px; }
+}
+
+.card {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  @include sm { height: 36px; }
+
+  img {
+    display: block;
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+    @include sm { height: 26px; }
+  }
+}

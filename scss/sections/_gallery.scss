@@ -1,0 +1,82 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Projects gallery: 12-column grid, tiles span 4-8 columns (col-4 ... col-8 in the HTML)
+.gallery {
+  @include section-block;
+  h2 { padding: 0 0 28px; }
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows:
+    clamp(260px, 38vw, 560px)
+    clamp(220px, 30vw, 460px)
+    clamp(260px, 36vw, 540px)
+    clamp(220px, 30vw, 460px)
+    clamp(260px, 38vw, 560px);
+  gap: 14px;
+
+  @include sm {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: clamp(220px, 62vw, 320px);
+    gap: 10px;
+    .tile[class*="col-"] { grid-column: auto; }
+  }
+}
+
+@each $n in 4, 5, 6, 7, 8 {
+  .col-#{$n} { grid-column: span $n; }
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e9e1d3;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+
+  &:focus-visible { outline: 2px solid $accent; outline-offset: 3px; }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+  }
+  &:hover img { transform: scale(1.04); }
+
+  // Hover caption: Client + short description
+  .cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 56px clamp(16px, 2vw, 28px) clamp(16px, 1.8vw, 24px);
+    background: linear-gradient(to top, rgba(32, 29, 25, .88), rgba(32, 29, 25, .55) 60%, transparent);
+    color: #fff;
+    font-size: clamp(14px, 1.2vw, 16px);
+    line-height: 1.4;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .3s, transform .3s;
+    pointer-events: none;
+
+    span { display: block; }
+    .meta { margin-bottom: 4px; b { font-weight: 600; opacity: .7; margin-right: 4px; } }
+    .desc { margin-top: 10px; opacity: .92; }
+  }
+  &:hover .cap, &:focus .cap, &:focus-within .cap { opacity: 1; transform: none; }
+}

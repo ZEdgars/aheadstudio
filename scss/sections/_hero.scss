@@ -1,0 +1,88 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.hero {
+  position: relative;
+  padding-block: clamp(112px, 22vh, 240px) 72px;
+
+  > *:not(.deco) { position: relative; }
+
+  h1 {
+    font: 600 clamp(32px, 6.2vw, 116px) / 1.02 $font;
+    letter-spacing: -.005em;
+
+    span { display: block; }
+    span:first-child { color: $heading-dim; }
+    span:last-child  { color: $lav-deep; }
+  }
+
+  p {
+    margin-top: 32px;
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: 19px;
+  }
+}
+
+// Decorative slanted dash chains (inline SVG in the HTML)
+.deco { position: absolute; pointer-events: none; z-index: 0; height: auto; }
+
+.deco-hero {
+  right: var(--pad);
+  top: clamp(28px, 5vh, 64px);
+  width: clamp(120px, 21vw, 310px);
+  @include sm { top: 28px; width: 112px; }
+}
+
+// Hero photo with the "See our services" button
+.photo {
+  position: relative;
+  margin-top: 56px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #000;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 55% 30%;
+  }
+
+  a {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 5px 26px 5px 5px;
+    background: $bg;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+
+    i {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      background: $lav-deep;
+      color: #fff;
+      border-radius: 10px;
+      font-style: normal;
+      transition: transform .2s;
+    }
+    &:hover i { transform: translateX(3px); }
+  }
+
+  @include sm {
+    margin-top: 40px;
+    border-radius: 14px;
+    img { aspect-ratio: 4 / 3; object-position: 60% 30%; }
+    a { right: 12px; bottom: 12px; font-size: 14px; gap: 10px; padding-right: 16px; i { width: 34px; height: 34px; } }
+  }
+}

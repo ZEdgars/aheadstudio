@@ -1,0 +1,37 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Cookie banner (only shown once a Google Analytics ID is set in js/config.js)
+.consent {
+  position: fixed;
+  left: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 70;
+  max-width: 440px;
+  padding: 18px 20px;
+  background: $dark;
+  color: $on-dark;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+  font-size: 15px;
+  line-height: 1.45;
+  @include xs { right: 16px; max-width: none; }
+
+  p { margin: 0 0 14px; }
+  a { color: $on-dark; text-underline-offset: 3px; }
+
+  button {
+    font: 500 15px $font;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid $on-dark;
+    &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  }
+}
+.consent-btns { display: flex; gap: 10px; }
+.c-accept  { background: $on-dark; color: $dark; }
+.c-decline { background: transparent; color: $on-dark; }
+
+body.consent-open .totop { display: none; }

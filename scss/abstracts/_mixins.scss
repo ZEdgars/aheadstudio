@@ -1,0 +1,40 @@
+@use "variables" as *;
+
+@mixin xs    { @media (max-width: $bp-xs)    { @content; } }
+@mixin sm    { @media (max-width: $bp-sm)    { @content; } }
+@mixin panel { @media (max-width: $bp-panel) { @content; } }
+@mixin md    { @media (max-width: $bp-md)    { @content; } }
+@mixin reduced-motion { @media (prefers-reduced-motion: reduce) { @content; } }
+
+$font: "Inter Tight", system-ui, sans-serif;
+
+// Big semibold statement text (About + Approach share it)
+@mixin statement {
+  font: 600 clamp(24px, 3.2vw, 46px) / 1.1 $font;
+  letter-spacing: -.005em;
+  max-width: 24ch;
+}
+
+// Page section: dotted divider on top + vertical rhythm
+@mixin section-block($mobile-bottom: 52px) {
+  position: relative;
+  padding-block: 56px 72px;
+  border-top: 2px dotted $dotted;
+  @include sm { padding-block: 40px $mobile-bottom; }
+}
+
+// Two-column section: label left, content right
+@mixin section-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+  @include sm { grid-template-columns: 1fr; }
+}
+
+// Small uppercase label (section headings, footer column titles)
+@mixin eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}

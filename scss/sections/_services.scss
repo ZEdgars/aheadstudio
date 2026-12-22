@@ -1,0 +1,183 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Each service gets its own accent colour via --c
+.svc {
+  border-bottom: 1px solid var(--line);
+  &:last-child { border-bottom: 0; }
+  &:nth-child(1) { --c: #{$pink}; }
+  &:nth-child(2) { --c: #{$violet}; }
+  &:nth-child(3) { --c: #{$olive}; }
+  &:nth-child(4) { --c: #{$blue}; }
+
+  summary {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: start;
+    gap: 0;
+    padding: 22px 0;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+    &:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+    &:hover .pm { background: $dark; border-color: $dark; }
+    &:hover .pm::before { border-color: #fff; }
+  }
+  &:first-child summary { padding-top: 0; }
+
+  .n { color: var(--c); font-weight: 500; font-size: 14px; padding-top: 8px; }
+  .t { display: grid; gap: 6px; }
+  .name { font: 400 23px / 1.25 $font; }
+  .short { color: var(--muted); max-width: 56ch; }
+
+  &[open] .pm::before { transform: translate(-50%, -25%) rotate(-135deg); }
+
+  @include sm {
+    .name { font-size: 21px; }
+    .pm { width: 32px; height: 32px; }
+  }
+}
+
+// Chevron circle
+.pm {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  margin-top: 2px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background .2s, border-color .2s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-right: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    transform: translate(-50%, -70%) rotate(45deg);
+    transition: transform .25s, border-color .2s;
+  }
+}
+
+// Expanded content
+.svc-body {
+  padding: 4px 36px 30px 48px;
+  max-width: calc(62ch + 84px);
+  animation: svcin .3s ease;
+  @include sm { padding: 2px 0 26px 48px; }
+  @include reduced-motion { animation: none; }
+
+  h4 { font: 600 20px / 1.25 $font; letter-spacing: -.01em; margin-bottom: 10px; }
+  h5 { @include eyebrow; margin: 24px 0 10px; color: var(--muted); }
+
+  ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+  li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 16px;
+    strong { font-weight: 500; }
+    // leaf-shaped bullet in the service colour
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .7em;
+      width: 8px;
+      height: 6px;
+      border-radius: 100% 0;
+      background: var(--c);
+    }
+  }
+
+  // AI / topic tags
+  .svc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    li {
+      padding: 4px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+      &::before { display: none; }
+    }
+  }
+}
+
+.svc-lead { color: var(--muted); }
+
+.svc-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 15px;
+  small { color: var(--muted); font-size: 13px; font-weight: 400; }
+}
+
+.price-row { position: relative; display: flex; align-items: center; gap: 10px; }
+
+// "i" tooltip next to the price
+.info {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--muted);
+  border-radius: 50%;
+  cursor: help;
+  &:hover, &:focus-visible { color: var(--ink); outline: none; }
+  &:hover ~ .tip, &:focus ~ .tip { opacity: 1; transform: none; }
+}
+.tip {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  z-index: 5;
+  width: min(320px, 100%);
+  padding: 12px 14px;
+  background: $dark;
+  color: $bg;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+
+.svc-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  height: 52px;
+  margin-top: 28px;
+  padding: 0 32px;
+  background: $dark;
+  color: #fff;
+  border-radius: 14px;
+  font-weight: 500;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  transition: background .2s;
+  &:hover { background: $dark-hover; }
+}
+
+.svc-outcome { margin-top: 20px; font-size: 16px; b { font-weight: 600; } }
+
+@keyframes svcin {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}

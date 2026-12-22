@@ -1,40 +1,72 @@
-# AHEAD Studio — mājaslapa
+# AHEAD Studio: aheadstudio.lv
 
-Statiska lapa bez servera, publicēta ar GitHub Pages adresē https://aheadstudio.lv
+Statiska lapa GitHub Pages. Nav ne ietvara, ne servera. Pārlūks lasa tieši to, kas ir repozitorijā.
 
-## Faili (visiem jābūt repozitorija saknē)
+## Mapju struktūra
 
-| Fails | Kam domāts |
-|---|---|
-| `index.html` | Galvenā lapa (viss saturs, stili un skripti vienā failā) |
-| `privacy.html` | Privātuma politika (latviski un angliski), uz to ved kājenes saite |
-| `404.html` | Lapa, ko GitHub rāda, ja adrese nav atrasta |
-| `robots.txt` | Norāda meklētājiem, ka lapu drīkst indeksēt, un kur ir `sitemap.xml` |
-| `sitemap.xml` | Lapu saraksts meklētājiem |
-| `CNAME` | Norāda GitHub, ka lapa darbojas domēnā `aheadstudio.lv` |
-| `.nojekyll` | Tukšs fails, lai GitHub nepārveido lapu ar Jekyll |
-| `fonts/` | Inter Tight fonta faili (SIL OFL licence), `index.html`, `privacy.html` un `404.html` tos ielādē no šīs mapes |
-| `images/` | Šeit liec savus attēlus (jāizveido pašam), piem. `images/hero.jpg`, `images/og.jpg` |
+```
+index.html          galvenā lapa (teksts angļu valodā, struktūra)
+privacy.html        privātuma politika (LV + EN)
+404.html            "lapa nav atrasta"
+CNAME               domēns aheadstudio.lv (GitHub Pages)
+robots.txt, sitemap.xml
+.nojekyll
 
-## Publicēšana
+scss/               ŠEIT TIEK RAKSTĪTS DIZAINS (avots)
+  main.scss           saraksts, kas savieno visus failus
+  abstracts/          _variables (krāsas, breakpointi), _mixins
+  base/               fonti, :root, virsraksti
+  layout/             header, sekciju režģis, footer
+  sections/           hero, services, gallery, partners, contact
+  components/         totop poga, sīkdatņu logs
+  legal.scss          privacy.html un 404.html stili
+css/                kompilētais CSS (to lasa pārlūks; to NERediģē ar roku)
+js/
+  config.js           Google Analytics ID (vienīgā vieta)
+  lang-lv.js          visi latviešu teksti
+  lang.js             EN/LV pārslēgšana
+  ui.js               gads footerī, "uz augšu" poga, "Copy Email"
+  analytics.js        Google Analytics ar piekrišanu
+fonts/              Inter Tight (.woff2)
+images/             tavas bildes (hero.jpg, projektu bildes, logo, og.jpg ...)
+```
 
-1. GitHub izveido repozitoriju un augšupielādē visus failus tā saknē.
-2. Settings → Pages → Source: Deploy from a branch → `main` / `(root)`.
-3. Pages sadaļā ieraksti pasūtījuma domēnu `aheadstudio.lv` un, kad pieejams, ieslēdz *Enforce HTTPS*.
-4. Pie domēna reģistratora DNS iestatījumos pievieno A ierakstus uz `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (pārbaudi aktuālās adreses GitHub Pages dokumentācijā) un CNAME `www` → `tavslietotajs.github.io`.
+## Dizaina maiņa (SCSS)
 
-## Attēli
+Vajag vienreiz uzinstalēt Node.js (nodejs.org), pēc tam repozitorija mapē:
 
-Attēlu ceļos raksti ar sākuma slīpsvītru: `/images/hero.jpg`. Tad tie darbosies no jebkuras lapas. Šobrīd `index.html` izmanto pagaidu bildes no `picsum.photos` un `i.pravatar.cc`, tās jānomaina.
+```bash
+npm install          # tikai pirmo reizi
+npm run watch        # kompilē CSS katru reizi, kad saglabā .scss failu
+npm run build        # gala versija (saspiests CSS), palaid pirms commit
+```
+
+**Svarīgi:** GitHub Pages SCSS pats nekompilē. Pēc katras izmaiņas `scss/` mapē palaid `npm run build` un commito arī `css/main.css`.
+Ja SCSS nevajag, vari rediģēt tieši `css/main.css`, bet tad izmaiņas pazudīs pie nākamās kompilācijas.
+
+Biežākās izmaiņas:
+- Krāsa: `scss/abstracts/_variables.scss` (piem., `$lav-deep` ir lavandas krāsa virsrakstam, hero pogai un "Copy Email" hover).
+- Sekcijas izskats: atbilstošais fails mapē `scss/sections/`.
+
+## Teksti un tulkojumi
+
+Angļu teksts ir tieši `index.html`. Latviešu versija ir `js/lang-lv.js`: atslēga ir angļu teksts tieši tāds pats kā lapā, vērtība ir latviešu teksts. Ja maini angļu tekstu HTML, nomaini arī atslēgu.
 
 ## Google Analytics
 
-1. Google Analytics izveido GA4 īpašumu un datu plūsmu (Admin → Data streams) un nokopē *Measurement ID* (izskatās kā `G-AB12CD34EF`).
-2. `index.html` skriptā atrodi `var GA_ID = 'G-XXXXXXXXXX';` un ieraksti savu ID.
-3. Analytics iestatījumos (Admin → Data retention) iestati datu glabāšanu uz 14 mēnešiem, kā rakstīts privātuma politikā.
+Ieraksti Measurement ID failā `js/config.js` (`gaId: 'G-XXXXXXXXXX'`). Kamēr ir `XXXX`, nekas neielādējas un sīkdatņu logs nerādās.
 
-Kamēr ID nav ierakstīts, lapa neielādē neko no Google un sīkdatņu paziņojums netiek rādīts. Pēc ID ierakstīšanas Analytics ielādējas tikai tad, ja apmeklētājs paziņojumā nospiež “Piekrītu”.
+## Bildes
 
-## Tekstu maiņa
+| Fails | Izmērs |
+|---|---|
+| `images/hero.jpg` | ap 1800 px platumā |
+| `images/RMMT.jpg` ... projektu bildes | ap 1600×1200 px, 200-300 KB |
+| portrets kontaktu kartiņā | ap 600×600 px |
+| `images/og.jpg` | tieši 1200×630 px (priekšskatījums, kad dalās ar saiti) |
 
-Angļu teksts ir tieši HTML, latviešu tulkojumi ir skripta sarakstā `LV`. Mainot angļu tekstu, jāmaina arī atbilstošā `LV` rinda, citādi latviešu versijā teksts paliks angliski.
+Faila nosaukumu lielie/mazie burti ir svarīgi (GitHub tos nošķir).
+
+## Publicēšana
+
+Settings → Pages → Deploy from a branch → `main` / root. Domēns tiek ņemts no `CNAME`.

@@ -1,0 +1,27 @@
+// AHEAD Studio: main stylesheet. Compile with `npm run build` -> css/main.css
+// Each @use below is one file in this folder.
+
+// Tokens and helpers (produce no CSS by themselves)
+@use "abstracts/variables";
+@use "abstracts/mixins";
+
+// Base
+@use "base/fonts";
+@use "base/root";
+@use "base/headings";
+
+// Layout
+@use "layout/header";
+@use "layout/sections";
+@use "layout/footer";
+
+// Page sections (in page order)
+@use "sections/hero";
+@use "sections/services";
+@use "sections/gallery";
+@use "sections/partners";
+@use "sections/contact";
+
+// Components
+@use "components/totop";
+@use "components/consent";

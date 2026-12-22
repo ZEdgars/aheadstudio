@@ -1,0 +1,25 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// About + Services rows
+.row {
+  @include section-block;
+  @include section-grid;
+  scroll-margin-top: 8px;
+}
+
+// Section label colours
+#about h2, .approach h2 { --c: #{$pink}; }
+#services h2            { --c: #{$violet}; }
+.partners h2            { --c: #{$olive}; }
+.gallery h2             { --c: #{$blue}; }
+
+// About statement
+.big { @include statement; }
+
+// Approach
+.approach {
+  @include section-block;
+  @include section-grid;
+}
+.a-title { @include statement; }

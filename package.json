@@ -1,0 +1,13 @@
+{
+  "name": "aheadstudio-lv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AHEAD Studio website (static, GitHub Pages)",
+  "scripts": {
+    "build": "sass --no-source-map --style=compressed scss/main.scss:css/main.css scss/legal.scss:css/legal.css",
+    "watch": "sass --watch --style=expanded scss/main.scss:css/main.css scss/legal.scss:css/legal.css"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

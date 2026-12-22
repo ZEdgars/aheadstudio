@@ -1,0 +1,29 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Fixed back-to-top button. JS adds .show after scrolling and .on-dark over the footer.
+.totop {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: $dark;
+  color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .16);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity .25s, transform .25s, background .2s;
+  @include sm { width: 46px; height: 46px; }
+
+  &.show { opacity: 1; transform: none; pointer-events: auto; }
+  &:hover { background: $dark-hover; }
+  &.on-dark { background: $bg; color: $dark; box-shadow: none; &:hover { background: #fff; } }
+  &:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+}

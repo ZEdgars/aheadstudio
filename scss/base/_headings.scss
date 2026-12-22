@@ -1,0 +1,23 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Section label: small uppercase text with a leaf-shaped marker.
+// The colour comes from --c, set per section (see layout/_sections.scss).
+h2 {
+  @include eyebrow;
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 10px;
+  padding-top: 8px;
+  color: var(--c, var(--muted));
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 15px;
+    height: 9px;
+    border-radius: 100% 0;
+    background: var(--c, var(--muted));
+  }
+}

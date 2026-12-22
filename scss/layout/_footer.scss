@@ -1,0 +1,80 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.site-footer {
+  background: $dark;
+  color: $on-dark;
+  padding: 72px var(--pad) 28px;
+  margin-top: 24px;
+  @include xs { padding-top: 52px; }
+
+  a { text-decoration: none; }
+  h4 { @include eyebrow; color: $on-dark-dim; margin: 0 0 18px; }
+}
+
+.f-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 64px;
+  @include md { grid-template-columns: 1fr 1fr; .f-brand { grid-column: 1 / -1; } }
+  @include xs { grid-template-columns: 1fr; gap: 32px; padding-bottom: 44px; }
+
+  // coloured column titles: Contact / Explore / Related
+  > :nth-child(2) h4 { color: #e8a3cf; }
+  > :nth-child(3) h4 { color: #b9aef0; }
+  > :nth-child(4) h4 { color: #b9e0b1; }
+}
+
+.f-logo {
+  display: inline-block;
+  font-weight: 500;
+  letter-spacing: .14em;
+  font-size: 14px;
+  img { display: block; height: 32px; width: auto; filter: brightness(0) invert(1); }  // any logo shows white here
+}
+.f-brand p { margin-top: 18px; color: $on-dark-dim; font-size: 15px; }
+
+.f-col {
+  ul { list-style: none; padding: 0; display: grid; gap: 10px; font-size: 16px; }
+  a:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+// Bottom row: © text | Privacy policy  (Cookie settings)
+.f-bottom {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  row-gap: 6px;
+  margin-right: 88px;      // the divider line stops before the fixed back-to-top button
+  padding-top: 24px;
+  border-top: 1px solid $dark-line;
+  color: $on-dark-dim;
+  font-size: 14px;
+  @include sm { margin-right: 0; padding-bottom: 64px; }
+
+  a:hover, .linkbtn:hover { color: $on-dark; }
+}
+
+.f-legal {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  // thin separator between the copyright text and the links
+  &::before { content: ""; width: 1px; height: 14px; background: $on-dark-dim; opacity: .5; }
+  @include xs { &::before { display: none; } }
+}
+
+.linkbtn {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

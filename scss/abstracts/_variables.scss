@@ -1,0 +1,39 @@
+// ---------------------------------------------------------------
+// Design tokens. Change a colour here and it changes everywhere.
+// ---------------------------------------------------------------
+
+// Neutrals (also exposed as CSS custom properties in base/_root.scss)
+$bg:        #f6f1e9;
+$ink:       #1c1915;
+$muted:     #70685d;
+$line:      #e2dacd;
+$dotted:    #cdbfa9;   // dotted section dividers
+
+// Dark surfaces (footer, buttons, tooltips, cookie banner)
+$dark:        #201d19;
+$dark-hover:  #3b362f;
+$on-dark:     #efe9de;
+$on-dark-dim: #a39b8d;
+$dark-line:   #38332c;
+
+// Brand lavender
+$lav:       #b5aae6;   // Contacts panel
+$lav-deep:  #8f80d6;   // "Product Innovation.", hero button, mail button hover
+
+// Section label colours
+$pink:      #c8408e;
+$violet:    #6d5bd0;
+$olive:     #646d1a;
+$blue:      #2f6aa8;
+
+// Small blue accent (focus ring on project tiles). Change here if you want it lavender too.
+$accent:    #4a63c8;
+
+$highlight: #f2d98c;   // text selection colour
+$heading-dim: #4f4940; // first hero line
+
+// Breakpoints (max-width)
+$bp-xs:    520px;
+$bp-sm:    720px;
+$bp-panel: 820px;
+$bp-md:    900px;
