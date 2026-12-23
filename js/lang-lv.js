@@ -20,7 +20,7 @@ AHEAD.lv = {
     "Contacts": "Kontakti",
     "Service Design.": "Pakalpojumu dizains.",
     "Product Innovation.": "Produktu inovācijas.",
-    "AHEAD Studio is a service design agency. We help organisations understand their customers, untangle complexity and shape what comes next.": "AHEAD Studio ir pakalpojumu dizaina aģentūra. Mēs palīdzam organizācijām izprast savus klientus, atšķetināt sarežģītību un veidot to, kas notiks tālāk.",
+    "AHEAD Studio is a service design agency. We make services simpler for users and easier for teams to deliver: from the first click to the work behind the scenes.": "AHEAD Studio ir pakalpojumu dizaina aģentūra. Mēs padarām pakalpojumus vienkāršākus lietotājiem un vieglāk nodrošināmus komandām: no pirmā klikšķa līdz darbam aizkulisēs.",
     "See our services": "Skatīt pakalpojumus",
     "We listen first. Then we make": "Vispirms mēs klausāmies. Tad padarām",
     "the problem visible": "problēmu redzamu",
