@@ -9,7 +9,13 @@
 <link rel="stylesheet" href="css/legal.css">
 </head>
 <body>
-<header><a class="logo" href="/">AHEAD STUDIO</a></header>
+<header> 
+  <a class="logo" href="#">
+    <!-- LOGO (header): images/ahead-studio-logo.svg. Until it loads, the text wordmark shows. -->
+    <img src="images/ahead-studio-logo.svg" alt="AHEAD Studio" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+    <span>AHEAD STUDIO</span>
+  </a>
+</header>
 <main>
 <!-- BEFORE PUBLISHING: add the company registration number and legal address of AHEAD Studio, SIA where marked [..], and have the text checked. -->
 <h1>Privātuma politika</h1>
