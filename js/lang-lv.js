@@ -112,6 +112,7 @@ AHEAD.lv = {
     "Our approach": "Mūsu pieeja",
     "We combine clarity, creativity, and cross-team collaboration to align every project directly with your strategic business goals.": "Mēs apvienojam skaidrību, radošumu un starpkomandu sadarbību, lai katrs projekts tieši atbalstītu jūsu stratēģiskos biznesa mērķus.",
     "We’re passionate about helping organizations simplify complex systems and build meaningful service experiences. Meet the expertise behind AHEAD Studio and see how strategic design and facilitation drive real business results.": "Mēs ar aizrautību palīdzam organizācijām vienkāršot sarežģītas sistēmas un veidot jēgpilnu pakalpojuma pieredzi. Iepazīstiet AHEAD Studio komandu un uzziniet, kā stratēģisks dizains un facilitācija nodrošina reālus biznesa rezultātus.",
+    "RISEBA Hackathon, 2025": "RISEBA hakatons, 2025",
     "Edgars Žilde portrait": "Edgars Žilde portrets",
     "Head of Design & Strategy": "Dizaina un stratēģijas vadītājs",
     "Copy Email": "Kopēt e-pastu",
