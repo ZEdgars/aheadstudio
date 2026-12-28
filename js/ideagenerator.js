@@ -92,7 +92,7 @@
       var k = LOOKS[at % LOOKS.length];
       stage.style.setProperty('--s', k[0]); stage.style.setProperty('--t', k[1]);
       stage.classList.toggle('dark', k[0] === '#201d19');
-      $('lead-intro').hidden = true; $('lead-rule').hidden = !!c.ai; $('lead-ai').hidden = !c.ai; $('rule-ai').hidden = !c.ai;
+      $('lead-intro').hidden = true; $('lead-rule').hidden = !!c.ai; $('lead-ai').hidden = !c.ai;
       text.textContent = words(c);
       var pic = picOf(c);
       stage.classList.toggle('has-pic', !!pic); $('pic').hidden = !pic;

@@ -9,7 +9,6 @@
     "A new twist for your ideas, every minute": ["Katru minūti jauns noteikums tavām idejām", "Un nuevo giro para vuestras ideas cada minuto", "Une nouvelle contrainte pour vos idées, chaque minute", "Jede Minute ein neuer Dreh für eure Ideen", "Uma nova regra para suas ideias a cada minuto", "Un nuovo spunto per le vostre idee, ogni minuto"],
     "This round, every idea must": ["Šajā kārtā katrai idejai", "En esta ronda, cada idea debe", "Pour ce tour, chaque idée doit", "In dieser Runde muss jede Idee", "Nesta rodada, cada ideia deve", "In questo turno, ogni idea deve"],
     "This round, try this": ["Šajā kārtā pamēģini", "En esta ronda, probad esto", "Pour ce tour, essayez ceci", "Probiert in dieser Runde", "Nesta rodada, experimente", "In questo turno, provate così"],
-    "Written by AI": ["Rakstījis MI", "Escrito por IA", "Écrit par l’IA", "Von KI geschrieben", "Escrito por IA", "Scritto dall’IA"],
     "Start": ["Sākt", "Empezar", "Démarrer", "Start", "Começar", "Inizia"],
     "Pause": ["Pauze", "Pausa", "Pause", "Pause", "Pausar", "Pausa"],
     "Continue": ["Turpināt", "Continuar", "Reprendre", "Weiter", "Continuar", "Riprendi"],
