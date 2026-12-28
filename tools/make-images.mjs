@@ -12,7 +12,7 @@ const STYLE = 'Flat, bold editorial illustration, simple geometric shapes, a lit
 const DIR = 'images/ideas/', LIST = 'js/idea-images.js';
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const src = readFileSync('js/idea-cards.js', 'utf8');
-const cards = [...src.matchAll(/^\s*\["([^"]+)",/gm)].map(m => m[1]);
+const cards = [...src.matchAll(/^\s*\[\["([^"]+)",/gm)].map(m => m[1]);
 const has = s => ['.webp', '.svg', '.jpg', '.png'].some(e => existsSync(DIR + s + e));
 const writeList = () => writeFileSync(LIST, '/* Pictures for the cards. Written by tools/make-images.mjs; a file is named after the English card text. */\nwindow.IDEA_IMAGES = ' +
   JSON.stringify(readdirSync(DIR).filter(f => /\.(webp|svg|jpe?g|png)$/.test(f)).sort(), null, 2) + ';\n');

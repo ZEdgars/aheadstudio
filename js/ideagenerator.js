@@ -20,7 +20,7 @@
 
   var PICS = {};   // card text -> picture file, from js/idea-images.js
   (window.IDEA_IMAGES || []).forEach(function (f) { PICS[f.replace(/\.\w+$/, '')] = '/images/ideas/' + f; });
-  function picOf(c) { return c && !c.ai && PICS[CARDS[c.i][0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')]; }
+  function picOf(c) { return c && !c.ai && PICS[CARDS[c.i][0][0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')]; }
 
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), text = $('rule-text'), marks = $('marks'), motif = $('motif');
@@ -48,7 +48,7 @@
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (d) {
         var s = String(d.cardText || '').trim().replace(/^["'“”]+|["'“”.]+$/g, '');
-        if (s && s.length < 90 && (d.lang || 'en') === want) ai = { ai: s, lang: want };   // an answer in another language is never shown
+        if (s && s.length < 90 && (d.lang || 'en') === want) ai = { ai: s, q: String(d.question || '').trim().slice(0, 80), lang: want };   // an answer in another language is never shown
       }).catch(function () {}).then(function () { clearTimeout(t); asking = false; });
   }
   function paintMotif() {
@@ -64,17 +64,19 @@
     motif.innerHTML = out;
   }
   function fit() {   // largest type size that fits the slide
-    var room = $('words').clientHeight * .7, wide = text.parentNode.clientWidth, lo = 26, hi = Math.min(260, innerWidth * .15);
+    var room = $('words').clientHeight * ($('hint').hidden ? .7 : .58), wide = text.parentNode.clientWidth, lo = 26, hi = Math.min(260, innerWidth * .15);
     while (hi - lo > 1) {
       var mid = (lo + hi) / 2; text.style.fontSize = mid + 'px';
       if (text.scrollHeight <= room && text.scrollWidth <= wide) lo = mid; else hi = mid;
     }
     text.style.fontSize = lo + 'px';
   }
-  function words(c) { return c.ai || CARDS[c.i][I.codes.indexOf(lang())] || CARDS[c.i][0]; }
+  function words(c) { return c.ai || CARDS[c.i][0][I.codes.indexOf(lang())] || CARDS[c.i][0][0]; }
   function line(c) { return (c.ai ? '' : I.t('This round, every idea must') + ' ') + words(c); }
   function history() {   // everything shown so far, newest first
-    var list = $('past-list'); list.textContent = ''; $('past').hidden = shown.length <= from;
+    var list = $('past-list'); list.textContent = '';
+    var none = shown.length <= from;                      // the section always stays, only its content changes
+    $('past-empty').hidden = !none; list.hidden = $('copy-all').hidden = $('clear-all').hidden = none;
     shown.slice(from).reverse().forEach(function (c) {
       var li = document.createElement('li'); li.textContent = words(c); if (c.ai) li.lang = c.lang; list.appendChild(li);
     });
@@ -85,6 +87,13 @@
       $(a).hidden = true; $(b).hidden = false; setTimeout(function () { $(a).hidden = false; $(b).hidden = true; }, 1800);
     }, function () {});
   }
+  /* The question stays out of sight, so that it does not steer anybody's thinking. The facilitator shows it when a group is stuck. */
+  var tipped = null;
+  function tip(on) {
+    tipped = on ? shown[at] : null;
+    $('hint').style.visibility = on ? 'visible' : 'hidden';   // the space is kept, so the twist does not jump
+    $('tip').hidden = at < 0 || $('hint').hidden; $('t-a').hidden = !!on; $('t-b').hidden = !on;
+  }
   function render() {
     var c = shown[at];
     if (c) {
@@ -94,6 +103,7 @@
       stage.classList.toggle('dark', k[0] === '#201d19');
       $('lead-intro').hidden = true; $('lead-rule').hidden = !!c.ai; $('lead-ai').hidden = !c.ai;
       text.textContent = words(c);
+      var q = c.ai ? c.q : CARDS[c.i][1][I.codes.indexOf(lang())]; $('hint').textContent = q || ''; $('hint').hidden = !q; tip(c === tipped);
       var pic = picOf(c);
       stage.classList.toggle('has-pic', !!pic); $('pic').hidden = !pic;
       if (pic && $('pic').getAttribute('src') !== pic) $('pic').src = pic;
@@ -195,6 +205,7 @@
   });
   $('play').addEventListener('click', function () { play(!playing); });
   $('next').addEventListener('click', next);
+  $('tip').addEventListener('click', function () { if (!waiting) tip(!tipped); });
   $('full').addEventListener('click', full);
   /* + 1 min: before the start it sets the length of every round, during a round it extends only that round. Never over MAX. */
   function more() {
@@ -229,6 +240,7 @@
     else if ((e.key === 'ArrowLeft' || e.key === 'PageUp') && at >= 0) { e.preventDefault(); prev(); }
     else if (e.key.toLowerCase() === 'f') full();
     else if (e.key === '+' || e.key === '=') more();
+    else if (e.key.toLowerCase() === 'h' && at >= 0 && !waiting && !$('hint').hidden) tip(!tipped);
   });
   I.onchange = function () { render(); if (AI_EVERY && at >= 0) askAI(); };
   window.addEventListener('resize', fit);

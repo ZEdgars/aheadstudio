@@ -52,6 +52,7 @@
 }
 .rule-lead { font-size: clamp(20px, 2.7vw, 52px); font-weight: 500; line-height: 1.2; }
 .rule-box { max-height: 72%; }
+.hint { font: 500 clamp(19px, 2.3vw, 44px) / 1.25 $font; text-wrap: balance; }   // the short question under the twist
 .rule-text { font: 600 60px / 1.02 $font; letter-spacing: -.025em; text-wrap: balance; }
 
 .stage-foot { position: relative; z-index: 2; padding: 0 var(--pad) clamp(18px, 3vh, 36px); }
@@ -105,6 +106,7 @@
   @include section-grid;
   h2 { --c: #{$pink}; }
   ul { list-style: none; padding: 0; margin-bottom: 28px; }
+  .past-empty { color: var(--muted); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; }
   .share { margin: 0 6px 8px 0; }
   li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; line-height: 1.3; }
 }

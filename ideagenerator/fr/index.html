@@ -2,9 +2,17 @@
 <html lang="fr" data-page="fr">
 <head>
 <meta charset="utf-8">
+
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const toTop = () => window.scrollTo(0, 0);
+    window.addEventListener('load', toTop);
+    window.addEventListener('pageshow', toTop);   // iPhone Safari, when the page comes from cache
+  </script>
+  
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cartes de brainstorming avec minuteur, gratuit | AHEAD</title>
-<meta name="description" content="Outil de brainstorming gratuit pour ateliers et classes. Chaque minute, une nouvelle contrainte sur grand écran. Minuteur, 200 cartes, sans inscription.">
+<meta name="description" content="Outil de brainstorming gratuit pour ateliers et classes. Chaque minute, une nouvelle contrainte sur grand écran. Minuteur, 140 cartes, sans inscription.">
 <meta name="theme-color" content="#f6f1e9">
 <link rel="canonical" href="https://aheadstudio.lv/ideagenerator/fr/">
 <link rel="alternate" hreflang="en" href="https://aheadstudio.lv/ideagenerator/">
@@ -20,7 +28,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AHEAD Studio">
 <meta property="og:title" content="Cartes de brainstorming avec minuteur, gratuit | AHEAD">
-<meta property="og:description" content="Outil de brainstorming gratuit pour ateliers et classes. Chaque minute, une nouvelle contrainte sur grand écran. Minuteur, 200 cartes, sans inscription.">
+<meta property="og:description" content="Outil de brainstorming gratuit pour ateliers et classes. Chaque minute, une nouvelle contrainte sur grand écran. Minuteur, 140 cartes, sans inscription.">
 <meta property="og:url" content="https://aheadstudio.lv/ideagenerator/fr/">
 <meta property="og:image" content="https://aheadstudio.lv/images/og-ideagenerator.png">
 <meta property="og:locale" content="fr_FR">
@@ -28,7 +36,7 @@
 <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/main.css">
 <link rel="stylesheet" href="/css/ideagenerator.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AHEAD Idea Generator", "url": "https://aheadstudio.lv/ideagenerator/", "description": "Free brainstorming tool for workshops and classrooms. Every minute, a new twist for your ideas on the big screen. Built-in timer, 200 cards, no login.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": ["en", "lv", "es", "fr", "de", "pt", "it"], "image": "https://aheadstudio.lv/images/og-ideagenerator.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "creator": {"@type": "Organization", "name": "AHEAD Studio", "url": "https://aheadstudio.lv/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AHEAD Idea Generator", "url": "https://aheadstudio.lv/ideagenerator/", "description": "Free brainstorming tool for workshops and classrooms. Every minute, a new twist for your ideas on the big screen. Built-in timer, 140 cards, no login.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": ["en", "lv", "es", "fr", "de", "pt", "it"], "image": "https://aheadstudio.lv/images/og-ideagenerator.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "creator": {"@type": "Organization", "name": "AHEAD Studio", "url": "https://aheadstudio.lv/"}}</script>
 </head>
 <body id="top">
 
@@ -46,6 +54,7 @@
     <div class="rule" id="rule"><div class="rule-words" id="words" aria-live="polite">
       <h1 class="rule-lead"><span id="lead-intro">Générateur d’idées</span><span id="lead-rule" hidden>Pour ce tour, chaque idée doit</span><span id="lead-ai" hidden>Pour ce tour, essayez ceci</span></h1>
       <div class="rule-box"><p class="rule-text" id="rule-text">Une nouvelle contrainte pour vos idées, chaque minute</p></div>
+      <p class="hint" id="hint" hidden></p>
       </div><img class="pic" id="pic" alt="" hidden>
       <div class="susp" id="susp" aria-hidden="true"><svg id="ring" viewBox="-100 -100 200 200" focusable="false"></svg><div id="count"></div></div>
     </div>
@@ -56,18 +65,20 @@
         <button id="next" type="button" hidden>Suivante</button>
         <button id="less" type="button" aria-label="Retirer une minute" hidden>− 1 min</button>
         <button id="more" type="button" aria-label="Ajouter une minute">+ 1 min</button>
+        <button id="tip" type="button" hidden><span id="t-a">Voir l’indice</span><span id="t-b" hidden>Masquer l’indice</span></button>
         <button id="full" type="button"><span id="f-in">Plein écran</span><span id="f-out" hidden>Quitter le plein écran</span></button>
         <button class="icon" id="sound" type="button" aria-pressed="false"><span id="s-off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="sr">Son désactivé</span></span><span id="s-on" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></svg><span class="sr">Son activé</span></span></button>
       </div>
     </div>
   </section>
 
-  <section class="idea-past" id="past" hidden>
-    <h2>Idées précédentes</h2>
+  <section class="idea-past" id="past">
+    <h2>Contraintes générées</h2>
     <div>
-      <ul id="past-list"></ul>
-      <button class="share" id="copy-all" type="button"><span id="ca-a">Tout copier</span><span id="ca-b" hidden>Copié !</span></button>
-      <button class="share" id="clear-all" type="button"><span id="cl-a">Tout effacer</span><span id="cl-b" hidden>Sûr ? Tout effacer</span></button>
+      <p class="past-empty" id="past-empty">Toutes vos contraintes apparaîtront ici, prêtes à copier.</p>
+      <ul id="past-list" hidden></ul>
+      <button class="share" id="copy-all" type="button" hidden><span id="ca-a">Tout copier</span><span id="ca-b" hidden>Copié !</span></button>
+      <button class="share" id="clear-all" type="button" hidden><span id="cl-a">Tout effacer</span><span id="cl-b" hidden>Sûr ? Tout effacer</span></button>
     </div>
   </section>
 
@@ -79,7 +90,7 @@
         <li>Appuyez sur Démarrer. Chacun note un maximum d’idées qui respectent la contrainte à l’écran.</li>
         <li>Quand les traits ont disparu, une nouvelle contrainte apparaît. Jugez les idées plus tard.</li>
       </ol>
-      <p class="keys">Touches : Espace démarre et met en pause, les flèches changent la contrainte (deux fois pour passer le compte à rebours), + ajoute une minute, F ouvre le plein écran.</p>
+      <p class="keys">Touches : Espace démarre et met en pause, les flèches changent la contrainte (deux fois pour passer le compte à rebours), + ajoute une minute, H affiche un indice, F ouvre le plein écran.</p>
       <p class="keys"><span>Certaines contraintes peuvent être écrites par l’IA (Google Gemini).</span></p>
       <button class="share" id="share" type="button"><span id="l-a">Copier le lien</span><span id="l-b" hidden>Copié !</span></button>
     </div>
@@ -93,8 +104,8 @@
     <h3>Quatre types de contraintes</h3>
     <ul class="m-kinds">
       <li><h4>Limite</h4><p>Elle enlève quelque chose. Votre solution habituelle est exclue : que reste-t-il ?</p><p class="m-ex">fonctionner sans électricité</p></li>
-      <li><h4>Contexte</h4><p>La même idée, dans un autre lieu ou à un autre moment. D’autres besoins prennent soudain le dessus.</p><p class="m-ex">se passer dans un train</p></li>
-      <li><h4>Analogie</h4><p>Elle prête à votre idée la logique d’autre chose : un jeu, une recette, un cirque.</p><p class="m-ex">fonctionner comme un jeu de société</p></li>
+      <li><h4>Contexte</h4><p>La même idée, dans un autre lieu ou à un autre moment. D’autres besoins prennent soudain le dessus.</p><p class="m-ex">se passer pendant un long vol</p></li>
+      <li><h4>Analogie</h4><p>Elle prête à votre idée la logique d’autre chose : un jeu, une recette, un cirque.</p><p class="m-ex">emprunter quelque chose à un cirque</p></li>
       <li><h4>Inversion</h4><p>Elle demande exprès la mauvaise réponse. En la réparant, on peut en trouver une bonne.</p><p class="m-ex">résoudre le problème inverse</p></li>
     </ul>
     <div class="m-row">
@@ -105,6 +116,7 @@
         <li><b>1975</b><div><p class="m-who">Brian Eno &amp; Peter Schmidt, <cite>Oblique Strategies</cite></p><p>Une boîte de cartes pour les moments où la création cale.</p></div></li>
         <li><b>2003</b><div><p class="m-who">IDEO, <cite>Method Cards</cite></p><p>Des méthodes de design en boîte : 51 cartes à prendre en main, lire et discuter.</p></div></li>
         <li><b>2019</b><div><p class="m-who">Acar, Tarakci &amp; van Knippenberg, <cite>Creativity and Innovation Under Constraints</cite></p><p>Ce que suggèrent 145 études : quelques limites peuvent éveiller la créativité, trop l’étouffent.</p></div></li>
+        <li><b>2020</b><div><p class="m-who">Bre Przestrzelski, Stanford d.school, <cite>Brainstorming Constraints</cite></p><p>Une vidéo avec une nouvelle limite à chaque minute. Elle a inspiré cet outil.</p></div></li>
       </ol>
     </div>
   </section>

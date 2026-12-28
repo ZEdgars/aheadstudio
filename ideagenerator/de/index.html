@@ -2,9 +2,17 @@
 <html lang="de" data-page="de">
 <head>
 <meta charset="utf-8">
+
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const toTop = () => window.scrollTo(0, 0);
+    window.addEventListener('load', toTop);
+    window.addEventListener('pageshow', toTop);   // iPhone Safari, when the page comes from cache
+  </script>
+  
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brainstorming-Karten mit Timer: Ideengenerator | AHEAD</title>
-<meta name="description" content="Kostenloses Brainstorming-Tool für Workshops und Unterricht. Jede Minute ein neuer Dreh auf der Leinwand. Mit Timer, 200 Karten, ohne Anmeldung.">
+<meta name="description" content="Kostenloses Brainstorming-Tool für Workshops und Unterricht. Jede Minute ein neuer Dreh auf der Leinwand. Mit Timer, 140 Karten, ohne Anmeldung.">
 <meta name="theme-color" content="#f6f1e9">
 <link rel="canonical" href="https://aheadstudio.lv/ideagenerator/de/">
 <link rel="alternate" hreflang="en" href="https://aheadstudio.lv/ideagenerator/">
@@ -20,7 +28,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AHEAD Studio">
 <meta property="og:title" content="Brainstorming-Karten mit Timer: Ideengenerator | AHEAD">
-<meta property="og:description" content="Kostenloses Brainstorming-Tool für Workshops und Unterricht. Jede Minute ein neuer Dreh auf der Leinwand. Mit Timer, 200 Karten, ohne Anmeldung.">
+<meta property="og:description" content="Kostenloses Brainstorming-Tool für Workshops und Unterricht. Jede Minute ein neuer Dreh auf der Leinwand. Mit Timer, 140 Karten, ohne Anmeldung.">
 <meta property="og:url" content="https://aheadstudio.lv/ideagenerator/de/">
 <meta property="og:image" content="https://aheadstudio.lv/images/og-ideagenerator.png">
 <meta property="og:locale" content="de_DE">
@@ -28,7 +36,7 @@
 <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/main.css">
 <link rel="stylesheet" href="/css/ideagenerator.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AHEAD Idea Generator", "url": "https://aheadstudio.lv/ideagenerator/", "description": "Free brainstorming tool for workshops and classrooms. Every minute, a new twist for your ideas on the big screen. Built-in timer, 200 cards, no login.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": ["en", "lv", "es", "fr", "de", "pt", "it"], "image": "https://aheadstudio.lv/images/og-ideagenerator.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "creator": {"@type": "Organization", "name": "AHEAD Studio", "url": "https://aheadstudio.lv/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AHEAD Idea Generator", "url": "https://aheadstudio.lv/ideagenerator/", "description": "Free brainstorming tool for workshops and classrooms. Every minute, a new twist for your ideas on the big screen. Built-in timer, 140 cards, no login.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": ["en", "lv", "es", "fr", "de", "pt", "it"], "image": "https://aheadstudio.lv/images/og-ideagenerator.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "creator": {"@type": "Organization", "name": "AHEAD Studio", "url": "https://aheadstudio.lv/"}}</script>
 </head>
 <body id="top">
 
@@ -46,6 +54,7 @@
     <div class="rule" id="rule"><div class="rule-words" id="words" aria-live="polite">
       <h1 class="rule-lead"><span id="lead-intro">Ideengenerator</span><span id="lead-rule" hidden>In dieser Runde muss jede Idee</span><span id="lead-ai" hidden>Probiert in dieser Runde</span></h1>
       <div class="rule-box"><p class="rule-text" id="rule-text">Jede Minute ein neuer Dreh für eure Ideen</p></div>
+      <p class="hint" id="hint" hidden></p>
       </div><img class="pic" id="pic" alt="" hidden>
       <div class="susp" id="susp" aria-hidden="true"><svg id="ring" viewBox="-100 -100 200 200" focusable="false"></svg><div id="count"></div></div>
     </div>
@@ -56,18 +65,20 @@
         <button id="next" type="button" hidden>Nächster Dreh</button>
         <button id="less" type="button" aria-label="Eine Minute abziehen" hidden>− 1 min</button>
         <button id="more" type="button" aria-label="Eine Minute hinzufügen">+ 1 min</button>
+        <button id="tip" type="button" hidden><span id="t-a">Tipp zeigen</span><span id="t-b" hidden>Tipp ausblenden</span></button>
         <button id="full" type="button"><span id="f-in">Vollbild</span><span id="f-out" hidden>Vollbild beenden</span></button>
         <button class="icon" id="sound" type="button" aria-pressed="false"><span id="s-off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="sr">Ton aus</span></span><span id="s-on" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></svg><span class="sr">Ton an</span></span></button>
       </div>
     </div>
   </section>
 
-  <section class="idea-past" id="past" hidden>
-    <h2>Frühere Ideen</h2>
+  <section class="idea-past" id="past">
+    <h2>Generierte Drehs</h2>
     <div>
-      <ul id="past-list"></ul>
-      <button class="share" id="copy-all" type="button"><span id="ca-a">Alle kopieren</span><span id="ca-b" hidden>Kopiert!</span></button>
-      <button class="share" id="clear-all" type="button"><span id="cl-a">Alle löschen</span><span id="cl-b" hidden>Sicher? Alle löschen</span></button>
+      <p class="past-empty" id="past-empty">Hier erscheinen alle eure Drehs, bereit zum Kopieren.</p>
+      <ul id="past-list" hidden></ul>
+      <button class="share" id="copy-all" type="button" hidden><span id="ca-a">Alle kopieren</span><span id="ca-b" hidden>Kopiert!</span></button>
+      <button class="share" id="clear-all" type="button" hidden><span id="cl-a">Alle löschen</span><span id="cl-b" hidden>Sicher? Alle löschen</span></button>
     </div>
   </section>
 
@@ -79,7 +90,7 @@
         <li>Drückt Start. Alle notieren so viele Ideen wie möglich, die zum Dreh auf der Leinwand passen.</li>
         <li>Sind die Striche weg, kommt ein neuer Dreh. Bewertet die Ideen erst später.</li>
       </ol>
-      <p class="keys">Tasten: Leertaste startet und pausiert, Pfeile wechseln den Dreh (zweimal drücken überspringt den Countdown), + gibt eine Minute dazu, F öffnet das Vollbild.</p>
+      <p class="keys">Tasten: Leertaste startet und pausiert, Pfeile wechseln den Dreh (zweimal drücken überspringt den Countdown), + gibt eine Minute dazu, H zeigt einen Tipp, F öffnet das Vollbild.</p>
       <p class="keys"><span>Manche Ideen können von KI (Google Gemini) geschrieben sein.</span></p>
       <button class="share" id="share" type="button"><span id="l-a">Link kopieren</span><span id="l-b" hidden>Kopiert!</span></button>
     </div>
@@ -93,8 +104,8 @@
     <h3>Vier Arten von Dreh</h3>
     <ul class="m-kinds">
       <li><h4>Einschränkung</h4><p>Nimmt etwas weg. Die Standardlösung fällt aus. Was bleibt übrig?</p><p class="m-ex">ohne Strom funktionieren</p></li>
-      <li><h4>Kontext</h4><p>Dieselbe Idee an einem anderen Ort oder zu einer anderen Zeit. Plötzlich zählen andere Bedürfnisse.</p><p class="m-ex">in einem Zug stattfinden</p></li>
-      <li><h4>Analogie</h4><p>Leiht der Idee die Logik von etwas ganz anderem: einem Spiel, einem Rezept, einem Zirkus.</p><p class="m-ex">wie ein Brettspiel funktionieren</p></li>
+      <li><h4>Kontext</h4><p>Dieselbe Idee an einem anderen Ort oder zu einer anderen Zeit. Plötzlich zählen andere Bedürfnisse.</p><p class="m-ex">auf einem langen Flug stattfinden</p></li>
+      <li><h4>Analogie</h4><p>Leiht der Idee die Logik von etwas ganz anderem: einem Spiel, einem Rezept, einem Zirkus.</p><p class="m-ex">sich etwas vom Zirkus abschauen</p></li>
       <li><h4>Umkehrung</h4><p>Verlangt absichtlich die falsche Antwort. Wer sie repariert, kann bei einer guten landen.</p><p class="m-ex">das gegenteilige Problem lösen</p></li>
     </ul>
     <div class="m-row">
@@ -105,6 +116,7 @@
         <li><b>1975</b><div><p class="m-who">Brian Eno &amp; Peter Schmidt, <cite>Oblique Strategies</cite></p><p>Eine Schachtel Karten für kreative Arbeit, die ins Stocken geraten ist.</p></div></li>
         <li><b>2003</b><div><p class="m-who">IDEO, <cite>Method Cards</cite></p><p>Designmethoden in der Schachtel: 51 Karten zum Anfassen, Lesen und Besprechen.</p></div></li>
         <li><b>2019</b><div><p class="m-who">Acar, Tarakci &amp; van Knippenberg, <cite>Creativity and Innovation Under Constraints</cite></p><p>Was 145 Studien nahelegen: Ein paar Grenzen können Kreativität wecken, zu viele ersticken sie.</p></div></li>
+        <li><b>2020</b><div><p class="m-who">Bre Przestrzelski, Stanford d.school, <cite>Brainstorming Constraints</cite></p><p>Ein Video mit einer neuen Grenze für jede Minute. Es hat dieses Werkzeug inspiriert.</p></div></li>
       </ol>
     </div>
   </section>
