@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea generator — AHEAD Studio</title>
+<meta name="description" content="A free tool for workshops and classrooms: every minute, a new twist for your ideas on the big screen.">
+<meta name="theme-color" content="#f6f1e9">
+<link rel="canonical" href="https://aheadstudio.lv/ideagenerator/">
+<link rel="alternate" hreflang="en" href="https://aheadstudio.lv/ideagenerator/?lang=en">
+<link rel="alternate" hreflang="lv" href="https://aheadstudio.lv/ideagenerator/?lang=lv">
+<link rel="alternate" hreflang="es" href="https://aheadstudio.lv/ideagenerator/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://aheadstudio.lv/ideagenerator/?lang=fr">
+<link rel="alternate" hreflang="de" href="https://aheadstudio.lv/ideagenerator/?lang=de">
+<link rel="alternate" hreflang="pt" href="https://aheadstudio.lv/ideagenerator/?lang=pt">
+<link rel="alternate" hreflang="it" href="https://aheadstudio.lv/ideagenerator/?lang=it">
+<link rel="alternate" hreflang="x-default" href="https://aheadstudio.lv/ideagenerator/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23201d19'/%3E%3C/svg%3E">
+<!-- SHARE PREVIEW IMAGE: add a 1200x630 px image as images/og.jpg (shown when the link is shared on LinkedIn / Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AHEAD Studio">
+<meta property="og:title" content="Idea generator — AHEAD Studio">
+<meta property="og:description" content="A free tool for workshops and classrooms: every minute, a new twist for your ideas on the big screen.">
+<meta property="og:url" content="https://aheadstudio.lv/ideagenerator/">
+<meta property="og:image" content="https://aheadstudio.lv/images/og-ideagenerator.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="lv_LV">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/ideagenerator.css">
+</head>
+<body id="top">
+
+<main>
+  <section class="stage" id="stage" aria-label="Idea generator">
+    <svg class="motif" id="motif" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"></svg>
+    <header>
+      <a class="logo" href="/">
+    <!-- LOGO (header): images/ahead-studio-logo.svg. Until it loads, the text wordmark shows. -->
+    <img src="/images/ahead-studio-logo.svg" alt="AHEAD Studio" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+    <span>AHEAD STUDIO</span>
+  </a>
+      <span class="stage-url">aheadstudio.lv/ideagenerator</span>
+      <div class="pick"><select id="lang" aria-label="Language"><option value="en" lang="en">English</option><option value="lv" lang="lv">Latviešu</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="pt" lang="pt">Português</option><option value="it" lang="it">Italiano</option></select></div>
+    </header>
+    <div class="rule" id="rule"><div class="rule-words" id="words" aria-live="polite">
+      <h1 class="rule-lead"><span id="lead-intro">Idea generator</span><span id="lead-rule" hidden>This round, every idea must</span><span id="lead-ai" hidden>This round, try this</span></h1>
+      <div class="rule-box"><p class="rule-text" id="rule-text">A new twist for your ideas, every minute</p></div>
+      <p class="rule-ai" id="rule-ai" hidden>Written by AI</p>
+      </div><img class="pic" id="pic" alt="" hidden>
+      <div class="susp" id="susp" aria-hidden="true"><svg id="ring" viewBox="-100 -100 200 200" focusable="false"></svg><div id="count"></div></div>
+    </div>
+    <div class="stage-foot">
+      <div class="timer"><div class="marks" id="marks" aria-hidden="true"></div><div class="clock" id="clock" role="timer" aria-live="off">1:00</div></div>
+      <div class="ctl">
+        <button class="main" id="play" type="button"><span id="b-start">Start</span><span id="b-go" hidden>Continue</span><span id="b-pause" hidden>Pause</span></button>
+        <button id="next" type="button" hidden>Next twist</button>
+        <button id="copy" type="button" hidden><span id="c-a">Copy idea</span><span id="c-b" hidden>Copied!</span></button>
+        <button id="less" type="button" aria-label="Remove one minute" hidden>− 1 min</button>
+        <button id="more" type="button" aria-label="Add one minute">+ 1 min</button>
+        <button id="sound" type="button" aria-pressed="false"><span id="s-off">Sound off</span><span id="s-on" hidden>Sound on</span></button>
+        <button id="full" type="button"><span id="f-in">Full screen</span><span id="f-out" hidden>Exit full screen</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="idea-past" id="past" hidden>
+    <h2>Earlier ideas</h2>
+    <div>
+      <ul id="past-list"></ul>
+      <button class="share" id="copy-all" type="button"><span id="ca-a">Copy all</span><span id="ca-b" hidden>Copied!</span></button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How to use it</h2>
+    <div>
+      <ol>
+        <li>Put this page on the big screen and agree on one challenge.</li>
+        <li>Press Start. Everyone writes down as many ideas as they can that fit the twist on the screen.</li>
+        <li>When the marks run out, a new twist appears. Judge the ideas later.</li>
+      </ol>
+      <p class="keys">Keys: Space starts and pauses, arrows change the twist (press twice to skip the countdown), C copies it, + adds a minute, F opens full screen.</p>
+      <p class="keys"><span>Some twists may be written by AI (Google Gemini).</span></p>
+      <button class="share" id="share" type="button"><span id="l-a">Copy link</span><span id="l-b" hidden>Copied!</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="f-top">
+    <div class="f-brand">
+      <a class="f-logo" href="/">
+        <!-- LOGO (footer): same file as the header. It is shown white here (CSS filter in scss/layout/_footer.scss); remove the filter line if the logo should keep its colours. -->
+        <img src="/images/ahead-studio-logo.svg" alt="AHEAD Studio" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+        <span>AHEAD STUDIO</span>
+      </a>
+      <p>Service Design. Product Innovation.</p>
+    </div>
+
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:edgars.zilde@gmail.com">edgars.zilde@gmail.com</a></li>
+        <li><a href="tel:+37128452975">+371 28452975</a></li>
+        <li>Riga, Latvia (EU)</li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#workshops">Projects</a></li>
+        <li><a href="/#partners">Partners</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Related</h4>
+      <!-- RELATED LINKS: placeholders, replace the text and href with your own links -->
+      <ul>
+        <li><a href="https://www.service-design-network.org" target="_blank" rel="noopener">Service Design Network</a></li>
+        <li><a href="https://www.nngroup.com/" target="_blank" rel="noopener">Nielsen Norman Group</a></li>
+        <li><a href="https://www.satellites.lv" target="_blank" rel="noopener">Satellites LV</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="f-bottom">
+    <span>© <span id="y">2026</span> AHEAD Studio, SIA. All rights reserved.</span>
+    <span class="f-legal"><a href="/privacy.html">Privacy policy</a><button type="button" class="linkbtn" id="consent-open" hidden>Cookie settings</button></span>
+  </div>
+</footer>
+
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p>We use Google Analytics to understand how this site is used. It only runs if you accept. <a href="/privacy.html">Privacy policy</a></p>
+  <div class="consent-btns"><button type="button" class="c-accept" id="consent-yes">Accept</button><button type="button" class="c-decline" id="consent-no">Decline</button></div>
+</div>
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+
+<script src="/js/config.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/analytics.js"></script>
+<script src="/js/idea-lang.js"></script>
+<script src="/js/idea-cards.js"></script>
+<script src="/js/idea-images.js"></script>
+<script src="/js/ideagenerator.js"></script>
+</body>
+</html>
