@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="it" data-page="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte per brainstorming con timer, gratis | AHEAD</title>
+<meta name="description" content="Strumento gratuito di brainstorming per workshop e scuole. Ogni minuto un nuovo spunto sul grande schermo. Timer, 200 carte, senza registrazione.">
+<meta name="theme-color" content="#f6f1e9">
+<link rel="canonical" href="https://aheadstudio.lv/ideagenerator/it/">
+<link rel="alternate" hreflang="en" href="https://aheadstudio.lv/ideagenerator/">
+<link rel="alternate" hreflang="lv" href="https://aheadstudio.lv/ideagenerator/lv/">
+<link rel="alternate" hreflang="es" href="https://aheadstudio.lv/ideagenerator/es/">
+<link rel="alternate" hreflang="fr" href="https://aheadstudio.lv/ideagenerator/fr/">
+<link rel="alternate" hreflang="de" href="https://aheadstudio.lv/ideagenerator/de/">
+<link rel="alternate" hreflang="pt" href="https://aheadstudio.lv/ideagenerator/pt/">
+<link rel="alternate" hreflang="it" href="https://aheadstudio.lv/ideagenerator/it/">
+<link rel="alternate" hreflang="x-default" href="https://aheadstudio.lv/ideagenerator/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23201d19'/%3E%3C/svg%3E">
+<!-- SHARE PREVIEW IMAGE: add a 1200x630 px image as images/og.jpg (shown when the link is shared on LinkedIn / Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AHEAD Studio">
+<meta property="og:title" content="Carte per brainstorming con timer, gratis | AHEAD">
+<meta property="og:description" content="Strumento gratuito di brainstorming per workshop e scuole. Ogni minuto un nuovo spunto sul grande schermo. Timer, 200 carte, senza registrazione.">
+<meta property="og:url" content="https://aheadstudio.lv/ideagenerator/it/">
+<meta property="og:image" content="https://aheadstudio.lv/images/og-ideagenerator.png">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.css">
+<link rel="stylesheet" href="/css/ideagenerator.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AHEAD Idea Generator", "url": "https://aheadstudio.lv/ideagenerator/", "description": "Free brainstorming tool for workshops and classrooms. Every minute, a new twist for your ideas on the big screen. Built-in timer, 200 cards, no login.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "inLanguage": ["en", "lv", "es", "fr", "de", "pt", "it"], "image": "https://aheadstudio.lv/images/og-ideagenerator.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "creator": {"@type": "Organization", "name": "AHEAD Studio", "url": "https://aheadstudio.lv/"}}</script>
+</head>
+<body id="top">
+
+<main>
+  <section class="stage" id="stage" aria-label="Generatore di idee">
+    <svg class="motif" id="motif" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"></svg>
+    <header>
+      <a class="logo" href="/">
+    <!-- LOGO (header): images/ahead-studio-logo.svg. Until it loads, the text wordmark shows. -->
+    <img src="/images/ahead-studio-logo.svg" alt="AHEAD Studio" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+    <span>AHEAD STUDIO</span>
+  </a>
+      <div class="pick"><select id="lang" aria-label="Lingua"><option value="en" lang="en">English</option><option value="lv" lang="lv">Latviešu</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="pt" lang="pt">Português</option><option value="it" selected lang="it">Italiano</option></select></div>
+    </header>
+    <div class="rule" id="rule"><div class="rule-words" id="words" aria-live="polite">
+      <h1 class="rule-lead"><span id="lead-intro">Generatore di idee</span><span id="lead-rule" hidden>In questo turno, ogni idea deve</span><span id="lead-ai" hidden>In questo turno, provate così</span></h1>
+      <div class="rule-box"><p class="rule-text" id="rule-text">Un nuovo spunto per le vostre idee, ogni minuto</p></div>
+      </div><img class="pic" id="pic" alt="" hidden>
+      <div class="susp" id="susp" aria-hidden="true"><svg id="ring" viewBox="-100 -100 200 200" focusable="false"></svg><div id="count"></div></div>
+    </div>
+    <div class="stage-foot">
+      <div class="timer"><div class="marks" id="marks" aria-hidden="true"></div><div class="clock" id="clock" role="timer" aria-live="off">1:00</div></div>
+      <div class="ctl">
+        <button class="main" id="play" type="button"><span id="b-start">Inizia</span><span id="b-go" hidden>Riprendi</span><span id="b-pause" hidden>Pausa</span></button>
+        <button id="next" type="button" hidden>Prossimo</button>
+        <button id="less" type="button" aria-label="Togli un minuto" hidden>− 1 min</button>
+        <button id="more" type="button" aria-label="Aggiungi un minuto">+ 1 min</button>
+        <button id="full" type="button"><span id="f-in">Schermo intero</span><span id="f-out" hidden>Esci da schermo intero</span></button>
+        <button class="icon" id="sound" type="button" aria-pressed="false"><span id="s-off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="sr">Audio spento</span></span><span id="s-on" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></svg><span class="sr">Audio acceso</span></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="idea-past" id="past" hidden>
+    <h2>Idee precedenti</h2>
+    <div>
+      <ul id="past-list"></ul>
+      <button class="share" id="copy-all" type="button"><span id="ca-a">Copia tutte</span><span id="ca-b" hidden>Copiato!</span></button>
+      <button class="share" id="clear-all" type="button"><span id="cl-a">Cancella tutto</span><span id="cl-b" hidden>Sicuro? Cancella tutto</span></button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>Come si usa</h2>
+    <div>
+      <ol>
+        <li>Aprite questa pagina sul grande schermo e scegliete una sfida.</li>
+        <li>Premete Inizia. Ognuno scrive quante più idee possibile seguendo lo spunto sullo schermo.</li>
+        <li>Quando le tacche finiscono, appare un nuovo spunto. Valutate le idee più tardi.</li>
+      </ol>
+      <p class="keys">Tasti: Spazio avvia e mette in pausa, le frecce cambiano lo spunto (due volte per saltare il conto alla rovescia), + aggiunge un minuto, F apre lo schermo intero.</p>
+      <p class="keys"><span>Alcuni spunti possono essere scritti dall’IA (Google Gemini).</span></p>
+      <button class="share" id="share" type="button"><span id="l-a">Copia link</span><span id="l-b" hidden>Copiato!</span></button>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <div class="m-row">
+      <h2>Il metodo</h2>
+      <div><p class="m-lead">Per abitudine ricorriamo a idee che conosciamo già. Uno spunto chiude quella scorciatoia.</p><p class="m-def">Nei workshop si chiamano di solito carte stimolo (“prompt cards”). Per noi ogni carta è uno spunto (“twist”): la sfida resta, cambia l’angolazione.</p></div>
+    </div>
+    <h3>Quattro tipi di spunti</h3>
+    <ul class="m-kinds">
+      <li><h4>Vincolo</h4><p>Toglie qualcosa. La soluzione di sempre non vale più: che cosa resta?</p><p class="m-ex">funzionare senza elettricità</p></li>
+      <li><h4>Contesto</h4><p>La stessa idea in un altro luogo o momento. All’improvviso contano altri bisogni.</p><p class="m-ex">svolgersi su un treno</p></li>
+      <li><h4>Analogia</h4><p>Presta alla tua idea la logica di tutt’altro: un gioco, una ricetta, un circo.</p><p class="m-ex">funzionare come un gioco da tavolo</p></li>
+      <li><h4>Inversione</h4><p>Chiede apposta la risposta sbagliata. Aggiustandola si può arrivare a una buona.</p><p class="m-ex">risolvere il problema opposto</p></li>
+    </ul>
+    <div class="m-row">
+      <h3>Da dove viene</h3>
+      <ol class="m-src">
+        <li><b>1953</b><div><p class="m-who">Alex Osborn, <cite>Applied Imagination</cite></p><p>Il brainstorming diventa noto. Prima si riempie la parete, poi si critica.</p></div></li>
+        <li><b>1967</b><div><p class="m-who">Edward de Bono, <cite>The Use of Lateral Thinking</cite></p><p>Nasce il termine pensiero laterale. Un modo per iniziare: partire da una parola a caso.</p></div></li>
+        <li><b>1975</b><div><p class="m-who">Brian Eno &amp; Peter Schmidt, <cite>Oblique Strategies</cite></p><p>Una scatola di carte per quando il lavoro creativo si ferma.</p></div></li>
+        <li><b>2003</b><div><p class="m-who">IDEO, <cite>Method Cards</cite></p><p>Metodi di design in scatola: 51 carte da prendere in mano, leggere e discutere.</p></div></li>
+        <li><b>2019</b><div><p class="m-who">Acar, Tarakci &amp; van Knippenberg, <cite>Creativity and Innovation Under Constraints</cite></p><p>Che cosa suggeriscono 145 studi: pochi limiti possono accendere la creatività, troppi la soffocano.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="then" id="next-steps">
+    <h2>Che cosa fare dopo</h2>
+    <div>
+      <ol>
+        <li><div><h3>Mettete tutto sulla parete</h3><p>Leggete ogni idea una volta, senza commenti. Il silenzio durante il turno era voluto: lavorando separatamente si trovano di solito più idee che discutendo in gruppo.</p></div></li>
+        <li><div><h3>Raggruppate ciò che sta insieme</h3><p>Avvicinate le idee simili e date a ogni gruppo un nome breve.</p></div></li>
+        <li><div><h3>Sceglietene due, non dieci</h3><p>Date tre voti a ciascuno. Tenete un’idea da avviare domani e una che sembra un po’ troppo strana.</p></div></li>
+        <li><div><h3>Mostratela a qualcuno di reale</h3><p>Fate uno schizzo veloce o un modello di carta e osservate come reagisce chi lo userebbe.</p></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="f-top">
+    <div class="f-brand">
+      <a class="f-logo" href="/">
+        <!-- LOGO (footer): same file as the header. It is shown white here (CSS filter in scss/layout/_footer.scss); remove the filter line if the logo should keep its colours. -->
+        <img src="/images/ahead-studio-logo.svg" alt="AHEAD Studio" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+        <span>AHEAD STUDIO</span>
+      </a>
+      <p>Service design. Innovazione di prodotto.</p>
+    </div>
+
+    <div class="f-col">
+      <h4>Contatti</h4>
+      <ul>
+        <li><a href="mailto:edgars.zilde@gmail.com">edgars.zilde@gmail.com</a></li>
+        <li><a href="tel:+37128452975">+371 28452975</a></li>
+        <li>Riga, Lettonia (UE)</li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Esplora</h4>
+      <ul>
+        <li><a href="/#about">Chi siamo</a></li>
+        <li><a href="/#services">Servizi</a></li>
+        <li><a href="/#workshops">Progetti</a></li>
+        <li><a href="/#partners">Partner</a></li>
+        <li><a href="/#contact">Contatti</a></li>
+      </ul>
+    </div>
+
+    <div class="f-col">
+      <h4>Link utili</h4>
+      <!-- RELATED LINKS: placeholders, replace the text and href with your own links -->
+      <ul>
+        <li><a href="https://www.service-design-network.org" target="_blank" rel="noopener">Service Design Network</a></li>
+        <li><a href="https://www.designcouncil.org.uk" target="_blank" rel="noopener">Design Council</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="f-bottom">
+    <span>© <span id="y">2026</span> AHEAD Studio, SIA. Tutti i diritti riservati.</span>
+    <span class="f-legal"><a href="/privacy.html">Informativa sulla privacy</a><button type="button" class="linkbtn" id="consent-open" hidden>Impostazioni cookie</button></span>
+  </div>
+</footer>
+
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Cookie" hidden>
+  <p>Usiamo Google Analytics per capire come viene usato questo sito. Si attiva solo se accetti. <a href="/privacy.html">Informativa sulla privacy</a></p>
+  <div class="consent-btns"><button type="button" class="c-accept" id="consent-yes">Accetta</button><button type="button" class="c-decline" id="consent-no">Rifiuta</button></div>
+</div>
+<a class="totop" href="#top" aria-label="Torna su"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+
+<script src="/js/config.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/analytics.js"></script>
+<script src="/js/idea-lang.js"></script>
+<script src="/js/idea-cards.js"></script>
+<script src="/js/idea-images.js"></script>
+<script src="/js/ideagenerator.js"></script>
+</body>
+</html>

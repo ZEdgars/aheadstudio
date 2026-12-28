@@ -1,6 +1,8 @@
 /* Languages of the idea generator page. Key = English text exactly as in ideagenerator/index.html,
    values = Latvian, Spanish, French, German, Portuguese (Brazil), Italian. The twists themselves are in js/idea-cards.js.
-   Starting language: ?lang=es  >  saved choice  >  browser language  >  English. */
+   Every language also has its own address for Google (/ideagenerator/es/ ...). Those pages are made from ideagenerator/index.html
+   by `npm run pages`: run it after every change to the page or to these texts.
+   Starting language: the page's own  >  ?lang=es  >  saved choice  >  browser language  >  English. */
 (function () {
   var TEXT = {
     /* The method */
@@ -39,8 +41,8 @@
     /* Tool and page */
     "Clear all": ["Notīrīt visu", "Borrar todo", "Tout effacer", "Alle löschen", "Limpar tudo", "Cancella tutto"],
     "Sure? Clear all": ["Tiešām notīrīt visu?", "¿Seguro? Borrar todo", "Sûr ? Tout effacer", "Sicher? Alle löschen", "Tem certeza? Limpar tudo", "Sicuro? Cancella tutto"],
-    "Idea generator — AHEAD Studio": ["Ideju ģenerators — AHEAD Studio", "Generador de ideas — AHEAD Studio", "Générateur d’idées — AHEAD Studio", "Ideengenerator — AHEAD Studio", "Gerador de ideias — AHEAD Studio", "Generatore di idee — AHEAD Studio"],
-    "A free tool for workshops and classrooms: every minute, a new twist for your ideas on the big screen.": ["Bezmaksas rīks dizaina darbnīcām un skolām: katru minūti uz lielā ekrāna jauns noteikums tavām idejām.", "Una herramienta gratuita para talleres y clases: cada minuto, un nuevo giro para vuestras ideas en la pantalla grande.", "Un outil gratuit pour les ateliers et les classes : chaque minute, une nouvelle contrainte pour vos idées sur grand écran.", "Ein kostenloses Werkzeug für Workshops und Unterricht: jede Minute ein neuer Dreh für eure Ideen auf der Leinwand.", "Uma ferramenta gratuita para oficinas e salas de aula: a cada minuto, uma nova regra para suas ideias na tela grande.", "Uno strumento gratuito per workshop e scuole: ogni minuto, un nuovo spunto per le vostre idee sul grande schermo."],
+    "Brainstorming cards with a timer: free idea generator | AHEAD": ["Ideju ģenerators prāta vētrai ar taimeri | AHEAD Studio", "Tarjetas de brainstorming con temporizador, gratis | AHEAD", "Cartes de brainstorming avec minuteur, gratuit | AHEAD", "Brainstorming-Karten mit Timer: Ideengenerator | AHEAD", "Cartas de brainstorming com cronômetro, grátis | AHEAD", "Carte per brainstorming con timer, gratis | AHEAD"],
+    "Free brainstorming tool for workshops and classrooms. Every minute, a new twist for your ideas on the big screen. Built-in timer, 200 cards, no login.": ["Bezmaksas ideju ģenerators darbnīcām un skolām. Katru minūti uz lielā ekrāna jauns noteikums tavām idejām. Taimeris, 200 kartītes, bez reģistrācijas.", "Herramienta gratuita de lluvia de ideas para talleres y clases. Cada minuto, un nuevo giro en la pantalla grande. Temporizador, 200 tarjetas, sin registro.", "Outil de brainstorming gratuit pour ateliers et classes. Chaque minute, une nouvelle contrainte sur grand écran. Minuteur, 200 cartes, sans inscription.", "Kostenloses Brainstorming-Tool für Workshops und Unterricht. Jede Minute ein neuer Dreh auf der Leinwand. Mit Timer, 200 Karten, ohne Anmeldung.", "Ferramenta gratuita de brainstorming para oficinas e aulas. A cada minuto, uma nova regra na tela grande. Cronômetro, 200 cartas, sem cadastro.", "Strumento gratuito di brainstorming per workshop e scuole. Ogni minuto un nuovo spunto sul grande schermo. Timer, 200 carte, senza registrazione."],
     "Idea generator": ["Ideju ģenerators", "Generador de ideas", "Générateur d’idées", "Ideengenerator", "Gerador de ideias", "Generatore di idee"],
     "A new twist for your ideas, every minute": ["Katru minūti jauns noteikums tavām idejām", "Un nuevo giro para vuestras ideas cada minuto", "Une nouvelle contrainte pour vos idées, chaque minute", "Jede Minute ein neuer Dreh für eure Ideen", "Uma nova regra para suas ideias a cada minuto", "Un nuovo spunto per le vostre idee, ogni minuto"],
     "This round, every idea must": ["Šajā kārtā katrai idejai", "En esta ronda, cada idea debe", "Pour ce tour, chaque idée doit", "In dieser Runde muss jede Idee", "Nesta rodada, cada ideia deve", "In questo turno, ogni idea deve"],
@@ -86,11 +88,15 @@
   };
   var I = window.IDEA_LANG = { codes: ['en', 'lv', 'es', 'fr', 'de', 'pt', 'it'], current: 'en', onchange: null };
   I.t = function (s) { var i = I.codes.indexOf(I.current); return (i > 0 && TEXT[s] && TEXT[s][i - 1]) || s; };
+  /* On a language page the texts are already translated, so find the English key first */
+  var root = '/ideagenerator/', own = document.documentElement.getAttribute('data-page') || 'en', back = {};
+  if (own !== 'en') Object.keys(TEXT).forEach(function (k) { back[TEXT[k][I.codes.indexOf(own) - 1]] = k; });
+  function key(s) { return TEXT[s] ? s : back[s]; }
   var texts = [], attrs = [], box = document.getElementById('lang'), desc = document.querySelector('meta[name="description"]');
-  var title = document.title, about = desc.content;
+  var title = key(document.title) || document.title, about = key(desc.content) || desc.content;
   var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
-  while ((n = w.nextNode())) if (TEXT[n.nodeValue.trim()] && !n.parentElement.closest('#lang,script,style')) texts.push([n, n.nodeValue]);
-  document.querySelectorAll('[aria-label]').forEach(function (el) { attrs.push([el, el.getAttribute('aria-label')]); });
+  while ((n = w.nextNode())) if (key(n.nodeValue.trim()) && !n.parentElement.closest('#lang,script,style')) texts.push([n, n.nodeValue.replace(n.nodeValue.trim(), function (s) { return key(s); })]);
+  document.querySelectorAll('[aria-label]').forEach(function (el) { var a = el.getAttribute('aria-label'); attrs.push([el, key(a) || a]); });
   function set(code, byUser) {
     I.current = code; box.value = code;
     texts.forEach(function (p) { var k = p[1].trim(); p[0].nodeValue = p[1].replace(k, function () { return I.t(k); }); });
@@ -99,12 +105,12 @@
     document.title = I.t(title); desc.content = I.t(about);
     if (byUser) {
       try { localStorage.setItem('ahead-idea-lang', code); if (code === 'lv' || code === 'en') localStorage.setItem('ahead-lang', code); } catch (e) {}
-      try { history.replaceState(null, '', '?lang=' + code); } catch (e) {}
+      try { history.replaceState(null, '', /^http/.test(location.protocol) ? root + (code === 'en' ? '' : code + '/') : '?lang=' + code); } catch (e) {}
       if (I.onchange) I.onchange();
     }
   }
   box.addEventListener('change', function () { set(box.value, true); box.blur(); });
   var ok = function (c) { return I.codes.indexOf(c) >= 0 ? c : null; }, q = /[?&]lang=(\w\w)/.exec(location.search), saved = null;
   try { saved = localStorage.getItem('ahead-idea-lang') || localStorage.getItem('ahead-lang'); } catch (e) {}
-  set(ok(q && q[1]) || ok(saved) || ok((navigator.language || '').slice(0, 2).toLowerCase()) || 'en');
+  set((own !== 'en' && own) || ok(q && q[1]) || ok(saved) || ok((navigator.language || '').slice(0, 2).toLowerCase()) || 'en');
 })();

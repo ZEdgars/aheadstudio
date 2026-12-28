@@ -210,7 +210,7 @@
     if (sound) { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); tone(660, 0, .5); }
   });
   $('share').addEventListener('click', function () {
-    copyText('https://aheadstudio.lv/ideagenerator' + (lang() === 'en' ? '' : '/?lang=' + lang()), 'l-a', 'l-b');
+    copyText('https://aheadstudio.lv/ideagenerator/' + (lang() === 'en' ? '' : lang() + '/'), 'l-a', 'l-b');
   });
   /* Clear all: asks once more on the button itself, because the list cannot be brought back. The twist on screen stays. */
   var sure = 0;
