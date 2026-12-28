@@ -26,27 +26,29 @@
 .track {
   list-style: none;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 32px 24px;
-  justify-items: center;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;   // an incomplete last row is centred, not left-aligned
+  gap: 48px 0;
   width: 100%;
-  @include md { grid-template-columns: repeat(3, 1fr); gap: 36px 16px; }
+  @include sm { gap: 36px 0; }
 }
 
 .card {
-  flex: none;
+  flex: 0 0 25%;             // 4 per row on desktop
+  @include sm { flex-basis: 50%; }  // 2 per row on mobile
   display: flex;
   align-items: center;
-  height: 44px;
-  @include sm { height: 36px; }
+  justify-content: center;
+  min-height: 44px;
 
+  // --h (set in the HTML per logo) = logo height in px; scaled down on mobile
   img {
     display: block;
-    height: 34px;
+    height: calc(var(--h, 34) * 1px);
     width: auto;
+    max-width: 100%;
     object-fit: contain;
-    @include sm { height: 26px; }
+    @include sm { height: calc(var(--h, 34) * .78px); }
   }
 }
