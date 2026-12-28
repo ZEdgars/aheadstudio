@@ -128,6 +128,7 @@
     var tint = at < 0 ? ['#6d5bd0', '#e48fc4', '#f2d98c'] : LOOKS[at % LOOKS.length][2], ring = '';
     for (var k = 0; k < 60; k++) ring += '<path fill="' + tint[k % 3] + '" transform="rotate(' + k * 6 + ')" d="M-.6-97h5L1-81h-5z"/>';
     $('ring').innerHTML = '<g style="animation-duration:' + SUSPENSE + 's">' + ring + '</g>';
+    if (at >= 0) tip(false);                                             // the hint leaves together with its twist
     stage.classList.add('spin'); began = performance.now();
     count(SUSPENSE);
   }
