@@ -55,11 +55,10 @@
       <div class="ctl">
         <button class="main" id="play" type="button"><span id="b-start">Start</span><span id="b-go" hidden>Continue</span><span id="b-pause" hidden>Pause</span></button>
         <button id="next" type="button" hidden>Next twist</button>
-        <button id="copy" type="button" hidden><span id="c-a">Copy idea</span><span id="c-b" hidden>Copied!</span></button>
         <button id="less" type="button" aria-label="Remove one minute" hidden>− 1 min</button>
         <button id="more" type="button" aria-label="Add one minute">+ 1 min</button>
-        <button id="sound" type="button" aria-pressed="false"><span id="s-off">Sound off</span><span id="s-on" hidden>Sound on</span></button>
         <button id="full" type="button"><span id="f-in">Full screen</span><span id="f-out" hidden>Exit full screen</span></button>
+        <button class="icon" id="sound" type="button" aria-pressed="false"><span id="s-off"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span class="sr">Sound off</span></span><span id="s-on" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></svg><span class="sr">Sound on</span></span></button>
       </div>
     </div>
   </section>
@@ -69,6 +68,7 @@
     <div>
       <ul id="past-list"></ul>
       <button class="share" id="copy-all" type="button"><span id="ca-a">Copy all</span><span id="ca-b" hidden>Copied!</span></button>
+      <button class="share" id="clear-all" type="button"><span id="cl-a">Clear all</span><span id="cl-b" hidden>Sure? Clear all</span></button>
     </div>
   </section>
 
@@ -80,9 +80,37 @@
         <li>Press Start. Everyone writes down as many ideas as they can that fit the twist on the screen.</li>
         <li>When the marks run out, a new twist appears. Judge the ideas later.</li>
       </ol>
-      <p class="keys">Keys: Space starts and pauses, arrows change the twist (press twice to skip the countdown), C copies it, + adds a minute, F opens full screen.</p>
+      <p class="keys">Keys: Space starts and pauses, arrows change the twist (press twice to skip the countdown), + adds a minute, F opens full screen.</p>
       <p class="keys"><span>Some twists may be written by AI (Google Gemini).</span></p>
       <button class="share" id="share" type="button"><span id="l-a">Copy link</span><span id="l-b" hidden>Copied!</span></button>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <div class="m-row">
+      <h2>The method</h2>
+      <div><p class="m-lead">On our own, we reach for ideas we already know. A twist closes that shortcut.</p><p class="m-def">Facilitators usually call these prompt cards. We call each card a twist: the challenge stays, the angle changes.</p></div>
+    </div>
+    <h3>Four kinds of twists</h3>
+    <ul class="m-kinds">
+      <li><h4>Constraint</h4><p>Takes something away. Your go-to solution is off the table, so what is left?</p><p class="m-ex">work without electricity</p></li>
+      <li><h4>Context</h4><p>Same idea, different place or moment. Suddenly other needs matter.</p><p class="m-ex">happen on a train</p></li>
+      <li><h4>Analogy</h4><p>Lends your idea the logic of something unrelated: a game, a recipe, a circus.</p><p class="m-ex">work like a board game</p></li>
+      <li><h4>Reversal</h4><p>Asks for the wrong answer on purpose. Repairing it can lead you to a good one.</p><p class="m-ex">solve the opposite problem</p></li>
+    </ul>
+    <div class="m-row">
+      <h3>Where it comes from</h3>
+      <ol class="m-src">
+        <li><b>1953</b><div><p class="m-who">Alex Osborn, <cite>Applied Imagination</cite></p><p>Brainstorming becomes widely known. Fill the wall first, criticise afterwards.</p></div></li>
+        <li><b>1967</b><div><p class="m-who">Edward de Bono, <cite>The Use of Lateral Thinking</cite></p><p>The term lateral thinking appears. One way in: start from a random word.</p></div></li>
+        <li><b>1975</b><div><p class="m-who">Brian Eno &amp; Peter Schmidt, <cite>Oblique Strategies</cite></p><p>A box of cards for creative work that has stalled.</p></div></li>
+        <li><b>2003</b><div><p class="m-who">IDEO, <cite>Method Cards</cite></p><p>Design methods in a box: 51 cards to pick up, read and discuss.</p></div></li>
+        <li><b>2019</b><div><p class="m-who">Acar, Tarakci &amp; van Knippenberg, <cite>Creativity and Innovation Under Constraints</cite></p><p>What 145 studies suggest: a few limits can spark creativity, too many choke it.</p></div></li>
+      </ol>
+    </div>
+    <div class="m-row m-end">
+      <div><h3>Quiet first, loud later</h3><p>When a group brainstorms out loud, people wait for their turn and lose ideas on the way. Studies find that the same number of people working separately usually produce more. So write in silence, then share.</p></div>
+      <div><h3>After the last twist</h3><p>Now you have a wall full of raw ideas. Group them, choose a few and try them out on real people. That part is harder, and it is where AHEAD Studio helps teams.</p></div>
     </div>
   </section>
 </main>
@@ -123,8 +151,7 @@
       <!-- RELATED LINKS: placeholders, replace the text and href with your own links -->
       <ul>
         <li><a href="https://www.service-design-network.org" target="_blank" rel="noopener">Service Design Network</a></li>
-        <li><a href="https://www.nngroup.com/" target="_blank" rel="noopener">Nielsen Norman Group</a></li>
-        <li><a href="https://www.satellites.lv" target="_blank" rel="noopener">Satellites LV</a></li>
+        <li><a href="https://www.designcouncil.org.uk" target="_blank" rel="noopener">Design Council</a></li>
       </ul>
     </div>
   </div>

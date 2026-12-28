@@ -99,9 +99,10 @@
   @include section-grid;
   h2 { --c: #{$pink}; }
   ul { list-style: none; padding: 0; margin-bottom: 28px; }
+  .share { margin: 0 6px 8px 0; }
   li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; line-height: 1.3; }
 }
-.how { position: relative; }
+.how { position: relative; background: #e6dfee; h2 { --c: #5746b5; } .keys { color: #5b5349; } }   // lavender tint, so the sections do not run together
 
 // Suspense between twists: the wheel sits exactly where the twist was, the rest of the page stays
 .susp {
@@ -142,3 +143,51 @@
   select:focus-visible { outline: 2px solid currentColor; border-radius: 6px; }
   option { color: $ink; background: #fff; }
 }
+
+// The method: the theory behind the cards
+.method {
+  position: relative;
+  padding-block: 88px;
+  h2 { --c: #{$blue}; }
+  h3 { font: 600 clamp(22px, 2vw, 30px) / 1.2 $font; letter-spacing: -.01em; }
+  p { line-height: 1.45; }
+  cite { font-style: normal; }
+}
+.m-row { @include section-grid; }
+.method .m-lead { @include statement; max-width: 26ch; line-height: 1.12; text-wrap: balance; }
+.m-def { max-width: 52ch; margin-top: 24px; font-size: clamp(18px, 1.4vw, 21px); }
+.m-kinds {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 88px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  @media (max-width: 1100px) { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 620px) { grid-template-columns: 1fr; margin-bottom: 64px; }
+  li { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 24px; background: $lav; }
+  li:nth-child(2) { background: $highlight; }
+  li:nth-child(3) { background: #c9ecc0; }
+  li:nth-child(4) { background: #e48fc4; }
+  h4 { font: 600 clamp(24px, 2.1vw, 32px) / 1.1 $font; letter-spacing: -.01em; }
+  .m-ex { margin-top: auto; padding-top: 28px; font-weight: 600; font-size: 18px; line-height: 1.25; }
+  .m-ex::before { content: ""; display: block; width: 46px; height: 9px; margin-bottom: 12px; background: repeating-linear-gradient(115deg, currentColor 0 7px, transparent 7px 13px); }
+}
+.method > h3 { margin-top: 72px; }
+.m-src {
+  list-style: none;
+  padding: 0;
+  li { display: grid; grid-template-columns: 4.2em 1fr; gap: 12px; padding: 18px 0; border-top: 1px solid var(--line); }
+  li:first-child { border-top: 0; padding-top: 0; }
+  b { font-weight: 600; font-size: 20px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .m-who { font-weight: 600; font-size: 18px; line-height: 1.35; margin-bottom: 4px; }
+}
+.m-end { grid-template-columns: 1fr 1fr; gap: 40px 64px; margin-top: 80px;
+  @include sm { grid-template-columns: 1fr; }
+  h3 { margin-bottom: 12px; }
+  p { max-width: 54ch; }
+}
+
+// Sound: icon only, the text stays for screen readers
+.ctl .icon { width: 52px; padding: 0; display: grid; place-items: center; svg { display: block; } @include xs { width: 46px; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

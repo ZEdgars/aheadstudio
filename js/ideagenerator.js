@@ -24,7 +24,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('stage'), text = $('rule-text'), marks = $('marks'), motif = $('motif');
-  var deck = [], pics = [], pending = null, shown = [], at = -1, ai = null, asking = false;
+  var deck = [], pics = [], pending = null, shown = [], from = 0, floor = 0, at = -1, ai = null, asking = false;
   var playing = false, mins = 1, left = 60000, whole = 60000, last = 0, sound = false, audio, lock, idle;
   var I = window.IDEA_LANG, lang = function () { return I.current; };
   for (var m = 0; m < 60; m++) marks.appendChild(document.createElement('i'));
@@ -74,8 +74,8 @@
   function words(c) { return c.ai || CARDS[c.i][I.codes.indexOf(lang())] || CARDS[c.i][0]; }
   function line(c) { return (c.ai ? '' : I.t('This round, every idea must') + ' ') + words(c); }
   function history() {   // everything shown so far, newest first
-    var list = $('past-list'); list.textContent = ''; $('past').hidden = false;
-    shown.slice().reverse().forEach(function (c) {
+    var list = $('past-list'); list.textContent = ''; $('past').hidden = shown.length <= from;
+    shown.slice(from).reverse().forEach(function (c) {
       var li = document.createElement('li'); li.textContent = words(c); if (c.ai) li.lang = c.lang; list.appendChild(li);
     });
   }
@@ -97,7 +97,7 @@
       var pic = picOf(c);
       stage.classList.toggle('has-pic', !!pic); $('pic').hidden = !pic;
       if (pic && $('pic').getAttribute('src') !== pic) $('pic').src = pic;
-      $('copy').hidden = false; history();
+      history();
     }
     fit();
   }
@@ -139,7 +139,7 @@
   }
   function prev() {
     if (waiting) { stop(); tick(); return; }   // back = cancel the wheel
-    if (at > 0) { at--; left = whole = mins * 60000; paintMotif(); render(); tick(); }
+    if (at > floor) { at--; left = whole = mins * 60000; paintMotif(); render(); tick(); }
   }
   function tone(f, wait, len) {
     if (!sound || !audio) return;
@@ -210,9 +210,14 @@
   $('share').addEventListener('click', function () {
     copyText('https://aheadstudio.lv/ideagenerator' + (lang() === 'en' ? '' : '/?lang=' + lang()), 'l-a', 'l-b');
   });
-  function copyIdea() { if (shown[at]) copyText(line(shown[at]), 'c-a', 'c-b'); }
-  $('copy').addEventListener('click', copyIdea);
-  $('copy-all').addEventListener('click', function () { copyText(shown.map(line).join('\n'), 'ca-a', 'ca-b'); });
+  /* Clear all: asks once more on the button itself, because the list cannot be brought back. The twist on screen stays. */
+  var sure = 0;
+  function calm() { clearTimeout(sure); sure = 0; $('cl-a').hidden = false; $('cl-b').hidden = true; }
+  $('clear-all').addEventListener('click', function () {
+    if (!sure) { $('cl-a').hidden = true; $('cl-b').hidden = false; sure = setTimeout(calm, 4000); return; }
+    calm(); shown.length = at + 1; from = shown.length; floor = at; history();
+  });
+  $('copy-all').addEventListener('click', function () { copyText(shown.slice(from).map(line).join('\n'), 'ca-a', 'ca-b'); });
   document.addEventListener('keydown', function (e) {
     if (e.target.tagName === 'SELECT') return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
@@ -221,7 +226,6 @@
     else if ((e.key === 'ArrowRight' || e.key === 'PageDown') && (at >= 0 || waiting)) { e.preventDefault(); next(); }
     else if ((e.key === 'ArrowLeft' || e.key === 'PageUp') && at >= 0) { e.preventDefault(); prev(); }
     else if (e.key.toLowerCase() === 'f') full();
-    else if (e.key.toLowerCase() === 'c') copyIdea();
     else if (e.key === '+' || e.key === '=') more();
   });
   I.onchange = function () { render(); if (AI_EVERY && at >= 0) askAI(); };
