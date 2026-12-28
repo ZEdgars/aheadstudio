@@ -1,4 +1,5 @@
 @use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
 
 header {
   display: flex;
@@ -20,13 +21,54 @@ header {
 
 nav {
   display: flex;
+  align-items: center;
   gap: 20px;
   font-size: 15px;
 
-  a { text-decoration: none; &:hover { text-decoration: underline; } }
+  a { white-space: nowrap; text-decoration: none; &:hover { text-decoration: underline; } }
+
+  // Idea generator pill
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border: 1px solid $ink;
+    border-radius: 999px;
+    line-height: 1.2;
+    transition: background .2s, border-color .2s;
+    svg { flex: none; transition: transform .2s; }
+    &:hover { text-decoration: none; background: $lav; border-color: $lav; svg { transform: translate(2px, -2px); } }
+    &:focus-visible { outline: 2px solid $ink; outline-offset: 3px; }
+  }
 }
 
 .hdr-right { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); }
+
+// Tablet + mobile: a tidy 3-row header
+//   row 1: logo ............ LV / ENG
+//   row 2: [Idea generator button]
+//   row 3: Links  Links  Links
+@media (max-width: $bp-panel) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: 18px;
+  }
+  .hdr-right { display: contents; }   // logo, nav and lang become direct grid items of the header
+  .logo { grid-column: 1; grid-row: 1; }
+  .lang { grid-column: 2; grid-row: 1; }
+  nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 14px 22px;
+    .nav-btn { grid-column: 1 / -1; justify-self: start; }
+  }
+}
 
 // LV / ENG switch
 .lang {
