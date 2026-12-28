@@ -175,13 +175,15 @@
     $('b-start').hidden = playing || at >= 0; $('b-go').hidden = playing || at < 0; $('b-pause').hidden = !playing;
     $('next').hidden = at < 0;
     stage.classList.toggle('paused', !playing && at >= 0);
+    stage.classList.toggle('on', at >= 0);
   }
   $('susp').addEventListener('click', function () { if (waiting) reveal(); });
   function wake() {
     stage.classList.remove('idle'); clearTimeout(idle);
-    if (playing && matchMedia('(hover:hover)').matches) idle = setTimeout(function () { stage.classList.add('idle'); }, 3000);
+    if (playing) idle = setTimeout(function () { stage.classList.add('idle'); }, 3000);
   }
   stage.addEventListener('pointermove', wake);
+  stage.addEventListener('pointerdown', wake);
   stage.addEventListener('focusin', wake);
 
   function full() {

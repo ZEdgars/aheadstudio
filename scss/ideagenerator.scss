@@ -69,7 +69,14 @@
 .marks i.off { opacity: .16; }
 
 .ctl { display: flex; flex-wrap: wrap; gap: 10px; transition: opacity .4s; }
-.stage.idle { cursor: none; .ctl:not(:focus-within) { opacity: 0; } }
+// Calm slide: decoration only on the start screen; while a round runs, the header and the buttons go quiet, but always stay visible and clickable
+.stage.on .motif { display: none; }
+.stage .logo, .pick, .stage-url { transition: opacity .4s; }
+.stage.idle {
+  cursor: none;
+  .logo, .pick, .stage-url { opacity: .55; }
+  .ctl { opacity: .7; }
+}
 .ctl button, .share {
   height: 52px;
   padding: 0 22px;
@@ -191,3 +198,11 @@
 // Sound: icon only, the text stays for screen readers
 .ctl .icon { width: 52px; padding: 0; display: grid; place-items: center; svg { display: block; } @include xs { width: 46px; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+// Smaller buttons on the slide: they are for the facilitator, not for the room. Touch screens keep a comfortable size.
+.ctl {
+  gap: 8px;
+  button { height: 38px; padding: 0 14px; font-size: 14px; border-width: 1px; border-radius: 10px; }
+  .icon { width: 38px; padding: 0; svg { width: 19px; height: 19px; } }
+  @media (pointer: coarse) { button { height: 44px; } .icon { width: 44px; } }
+}
