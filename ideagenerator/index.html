@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const toTop = () => window.scrollTo(0, 0);
+    window.addEventListener('load', toTop);
+    window.addEventListener('pageshow', toTop);   // iPhone Safari, when the page comes from cache
+  </script>
+  
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brainstorming cards with a timer: free idea generator | AHEAD</title>
 <meta name="description" content="Free brainstorming tool for workshops and classrooms. Every minute, a new twist for your ideas on the big screen. Built-in timer, 200 cards, no login.">
