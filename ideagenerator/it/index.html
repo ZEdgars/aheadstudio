@@ -132,6 +132,23 @@
       </ol>
     </div>
   </section>
+
+  <section class="fb" id="feedback">
+    <h2>Opinioni</h2>
+    <div>
+      <p class="fb-ask">Se questo strumento ti piace, lasciaci un pollice in su</p>
+      <button class="fb-thumb" id="fb-thumb" type="button"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7.5 10.5V20H4.2a1.2 1.2 0 0 1-1.2-1.2v-7.1a1.2 1.2 0 0 1 1.2-1.2zM7.5 10.5l3.9-7.3c1.7 0 2.8 1.3 2.5 2.9L13.200 9.500h5.600a2 2 0 0 1 2 2.400l-1.300 6.500A2 2 0 0 1 17.500 20h-10"/></svg><span id="fb-a">Pollice in su</span><span id="fb-b" hidden>Grazie!</span></button>
+      <form class="fb-form" id="fb-form">
+        <label for="fb-text">Che cosa ha funzionato e che cosa cambieresti?</label>
+        <textarea id="fb-text" maxlength="1000" rows="4" required></textarea>
+        <p class="fb-trap" aria-hidden="true"><input id="fb-trap" type="text" tabindex="-1" autocomplete="off"></p>
+        <p class="fb-note">Facoltativo. Lo legge solo AHEAD Studio. Non inserire nomi o altri dati personali.</p>
+        <button class="share" id="fb-send" type="submit">Invia commento</button>
+      </form>
+      <p class="fb-msg" id="fb-ok" role="status" hidden>Commento inviato. Grazie!</p>
+      <p class="fb-msg" id="fb-err" role="alert" hidden>Invio non riuscito. Riprova.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer" id="footer">
@@ -194,5 +211,6 @@
 <script src="/js/idea-cards.js"></script>
 <script src="/js/idea-images.js"></script>
 <script src="/js/ideagenerator.js"></script>
+<script src="/js/idea-feedback.js"></script>
 </body>
 </html>

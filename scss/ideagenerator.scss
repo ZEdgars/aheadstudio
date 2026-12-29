@@ -218,3 +218,39 @@
   p { max-width: 58ch; line-height: 1.45; }
 }
 .site-footer { margin-top: 0; }   // the coloured section above touches the footer
+
+// Feedback
+.fb {
+  @include section-grid;
+  padding-block: 88px;
+  background: $bg;
+  h2 { --c: #{$violet}; }
+  .fb-thumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    padding: 16px 30px 16px 24px;
+    border: 2px solid $ink;
+    border-radius: 999px;
+    background: transparent;
+    color: $ink;
+    font: 600 20px/1.2 $font;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+    svg { flex: none; transition: transform .2s; }
+    &:hover { background: $lav; svg { transform: rotate(-10deg); } }
+    &:focus-visible { outline: 2px solid $violet; outline-offset: 4px; }
+    &:disabled { cursor: default; }
+    &.on { background: $violet; border-color: $violet; color: #fff; svg { fill: rgba(#fff, .25); transform: none; } }
+    @include reduced-motion { transition: none; svg { transition: none; } }
+  }
+  .fb-ask { font: 600 clamp(24px, 2.6vw, 40px) / 1.15 $font; letter-spacing: -.015em; text-wrap: balance; }
+  .fb-form { margin-top: 44px; max-width: 620px; }
+  label { display: block; margin-bottom: 10px; font-weight: 600; font-size: 18px; }
+  textarea { display: block; width: 100%; padding: 14px 16px; border: 1.5px solid rgba($ink, .45); border-radius: 14px; background: #fff; color: $ink; font: 400 17px/1.45 $font; resize: vertical; &:focus { outline: 2px solid $violet; outline-offset: 1px; } }
+  .fb-note { margin: 10px 0 18px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+  .fb-msg { margin-top: 24px; font-weight: 600; font-size: 18px; }
+  .share { background: $lav; border-color: $lav; color: $ink; font-weight: 600; &:hover { background: $violet; border-color: $violet; color: #fff; } }
+  .fb-trap { position: absolute; left: -9999px; }
+}

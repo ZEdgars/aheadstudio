@@ -233,7 +233,7 @@
   });
   $('copy-all').addEventListener('click', function () { copyText(shown.slice(from).map(line).join('\n'), 'ca-a', 'ca-b'); });
   document.addEventListener('keydown', function (e) {
-    if (e.target.tagName === 'SELECT') return;
+    if (/^(SELECT|TEXTAREA|INPUT)$/.test(e.target.tagName)) return;   // typing must not start or skip rounds
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     var btn = e.target.closest && e.target.closest('button,a');
     if (e.key === ' ' && !btn) { e.preventDefault(); play(!playing); }
