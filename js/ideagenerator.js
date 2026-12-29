@@ -63,8 +63,10 @@
     motif.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     motif.innerHTML = out;
   }
-  function fit() {   // largest type size that fits the slide
-    var room = $('words').clientHeight * ($('hint').hidden ? .7 : .58), wide = text.parentNode.clientWidth, lo = 26, hi = Math.min(260, innerWidth * .15);
+  function fit() {   // one calm size for every twist; only a long text on a small screen gets smaller
+    var room = $('words').clientHeight * ($('hint').hidden ? .7 : .58), wide = text.parentNode.clientWidth, lo = 26, hi = Math.max(46, Math.min(innerWidth * .076, innerHeight * .13));
+    text.style.fontSize = hi + 'px';
+    if (text.scrollHeight <= room && text.scrollWidth <= wide) return;
     while (hi - lo > 1) {
       var mid = (lo + hi) / 2; text.style.fontSize = mid + 'px';
       if (text.scrollHeight <= room && text.scrollWidth <= wide) lo = mid; else hi = mid;
