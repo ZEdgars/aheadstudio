@@ -1,0 +1,73 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Logo page (/logo/)
+.brand h2 { --c: #{$violet}; }
+.brand-body { display: grid; gap: 32px; justify-items: start; min-width: 0; }
+.brand-body .big { max-width: 22ch; margin: 0; }
+.brand-panel {
+  justify-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: clamp(48px, 9vw, 110px) 24px;
+  border: 1px solid $line;
+  img { width: min(100%, 440px); height: auto; }
+  .brand-fallback { font-weight: 600; letter-spacing: .12em; }
+}
+.brand-bg, .brand-use { list-style: none; margin: 0; padding: 0; justify-self: stretch; display: grid; gap: 16px; }
+.brand-bg { grid-template-columns: repeat(3, 1fr); }
+.brand-use { grid-template-columns: repeat(4, 1fr); }
+.brand-bg li, .brand-use li { display: grid; gap: 8px; min-width: 0; }
+.brand-bg li > span, .brand-use li > span { font-size: 13px; color: $muted; }
+.brand-bg li > div, .brand-use li > div { aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; }
+.brand-bg img { width: 62%; height: auto; }
+.bg-dark { background: $dark; }
+.bg-violet { background: $lav-deep; }
+.bg-white { background: #fff; border: 1px solid $line; }
+
+// usage samples
+.brand-use li > div { background: #ece4d6; padding: 16px; box-sizing: border-box; }
+.use-avatar { background: #ece4d6;
+  &::before { content: ""; width: 58%; aspect-ratio: 1; border-radius: 50%; background: $dark; grid-area: 1 / 1; }
+  img { grid-area: 1 / 1; width: 17%; height: auto; }
+}
+.use-tab .tab {
+  display: flex; align-items: center; gap: 8px; width: 100%; max-width: 190px;
+  padding: 9px 12px; background: $bg; border-radius: 8px 8px 0 0; align-self: end; margin-bottom: -16px;
+  font-size: 12px; color: $ink;
+  i { width: 14px; height: 14px; border-radius: 4px; background: $dark url("/images/ahead-studio-mark.svg") center / 45% no-repeat; flex: none; }
+  b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+.use-tab { align-items: end; }
+.brand-use li > .use-card {
+  width: 100%; height: 100%; padding: 12px 14px; background: $bg; box-shadow: 0 1px 0 $line, 0 6px 14px rgba(0,0,0,.07);
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  img { width: 44%; height: auto; }
+  p { margin: 0; font-size: 11px; line-height: 1.4; color: $muted; }
+}
+.brand-use li > .use-slide {
+  width: 100%; height: 100%; padding: 14px; background: $dark; color: $on-dark;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  img { width: 34%; height: auto; }
+  p { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.2; }
+}
+.brand-dl { display: flex; flex-wrap: wrap; gap: 12px; }
+@include sm { .brand-use { grid-template-columns: repeat(2, 1fr); } }
+@include xs { .brand-bg { grid-template-columns: 1fr; } .brand-bg li > div { aspect-ratio: 16 / 5; } }
+
+.brand-text p { margin: 0 0 14px; max-width: 56ch; font-size: 18px; line-height: 1.5; }
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: $dark;
+  color: $on-dark;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background .2s;
+  &:hover { background: $dark-hover; }
+  &:focus-visible { outline: 2px solid $ink; outline-offset: 3px; }
+}
+.brand-btn--line { background: transparent; color: $ink; border: 1px solid $ink; padding: 13px 22px; &:hover { background: $dark; color: $on-dark; } }

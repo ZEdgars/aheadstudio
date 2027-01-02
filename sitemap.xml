@@ -10,5 +10,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://aheadstudio.lv/"/>
     <xhtml:link rel="alternate" hreflang="lv" href="https://aheadstudio.lv/lv/"/>
   </url>
+  <url>
+    <loc>https://aheadstudio.lv/logo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aheadstudio.lv/logo/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://aheadstudio.lv/lv/logo/"/>
+  </url>
+  <url>
+    <loc>https://aheadstudio.lv/lv/logo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aheadstudio.lv/logo/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://aheadstudio.lv/lv/logo/"/>
+  </url>
   <url><loc>https://aheadstudio.lv/privacy.html</loc></url>
 </urlset>
