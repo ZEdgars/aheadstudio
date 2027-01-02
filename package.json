@@ -4,8 +4,8 @@
   "private": true,
   "description": "AHEAD Studio website (static, GitHub Pages)",
   "scripts": {
-    "pages": "node tools/make-language-pages.mjs",
-    "build": "sass --no-source-map --style=compressed scss/main.scss:css/main.css scss/legal.scss:css/legal.css scss/ideagenerator.scss:css/ideagenerator.css",
+    "build": "sass --no-source-map --style=compressed scss/main.scss:css/main.css scss/legal.scss:css/legal.css && node scripts/build-lv.js",
+    "build:lv": "node scripts/build-lv.js",
     "watch": "sass --watch --style=expanded scss/main.scss:css/main.css scss/legal.scss:css/legal.css"
   },
   "devDependencies": {

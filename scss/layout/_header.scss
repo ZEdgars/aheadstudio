@@ -78,17 +78,18 @@ nav {
   font-size: 14px;
   color: var(--muted);
 
-  button {
+  a, button {
     font: inherit;
     color: inherit;
     background: none;
     border: 0;
     padding: 4px 2px;
     cursor: pointer;
+    text-decoration: none;
     letter-spacing: .04em;
 
     &:hover { color: var(--ink); }
-    &[aria-pressed="true"] {
+    &[aria-current="true"], &[aria-pressed="true"] {
       color: var(--ink);
       font-weight: 500;
       text-decoration: underline;

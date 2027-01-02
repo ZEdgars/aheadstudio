@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aheadstudio.lv/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://aheadstudio.lv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aheadstudio.lv/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://aheadstudio.lv/lv/"/>
+  </url>
+  <url>
+    <loc>https://aheadstudio.lv/lv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aheadstudio.lv/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://aheadstudio.lv/lv/"/>
+  </url>
   <url><loc>https://aheadstudio.lv/privacy.html</loc></url>
-  <url><loc>https://aheadstudio.lv/ideagenerator/</loc></url>
-  <url><loc>https://aheadstudio.lv/ideagenerator/lv/</loc></url>
-  <url><loc>https://aheadstudio.lv/ideagenerator/es/</loc></url>
-  <url><loc>https://aheadstudio.lv/ideagenerator/fr/</loc></url>
-  <url><loc>https://aheadstudio.lv/ideagenerator/de/</loc></url>
-  <url><loc>https://aheadstudio.lv/ideagenerator/pt/</loc></url>
-  <url><loc>https://aheadstudio.lv/ideagenerator/it/</loc></url>
 </urlset>
